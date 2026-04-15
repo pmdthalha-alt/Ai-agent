@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autonomous AI Communication Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Autonomous Personal AI Communication Assistant</p>
+          <h1>Your communication layer, agent brain, memory, and voice in one web app.</h1>
+          <p class="hero-text">
+            This app now includes a built-in API, a configurable AI agent brain, long-term memory notes,
+            and browser voice controls for speaking and listening.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="pulse-dot"></div>
+          <p class="hero-card-label">Live backend</p>
+          <p class="hero-card-value" id="hero-status">Checking server...</p>
+          <p class="hero-card-meta" id="hero-meta">Waiting for initial health check.</p>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel panel-auth">
+          <div class="panel-heading">
+            <p class="panel-kicker">1. Identity</p>
+            <h2>Authenticate user</h2>
+          </div>
+          <form id="send-code-form" class="stack">
+            <label>
+              Identifier
+              <input id="identifier" name="identifier" type="text" placeholder="email, phone, or username" required />
+            </label>
+            <label>
+              Display name
+              <input id="displayName" name="displayName" type="text" placeholder="How the assistant should know you" />
+            </label>
+            <button type="submit">Send code</button>
+          </form>
+          <form id="verify-code-form" class="stack">
+            <label>
+              Verification code
+              <input id="verificationCode" name="code" type="text" placeholder="Preview code" required />
+            </label>
+            <button type="submit" class="secondary">Verify and create session</button>
+          </form>
+          <div class="info-strip">
+            <span>Preview code</span>
+            <strong id="preview-code">Not requested yet</strong>
+          </div>
+        </section>
+
+        <section class="panel panel-state">
+          <div class="panel-heading">
+            <p class="panel-kicker">2. Runtime</p>
+            <h2>System controls</h2>
+          </div>
+          <div class="actions-row">
+            <button id="start-system">Start system</button>
+            <button id="stop-system" class="danger">Stop system</button>
+            <button id="refresh-status" class="ghost">Refresh</button>
+            <button id="refresh-agent" class="ghost">Refresh agent</button>
+          </div>
+          <div class="status-grid">
+            <article class="status-card">
+              <span>System</span>
+              <strong id="system-status">Unknown</strong>
+              <small id="system-updated">No status yet</small>
+            </article>
+            <article class="status-card">
+              <span>User</span>
+              <strong id="session-user">No session</strong>
+              <small id="session-token">Token unavailable</small>
+            </article>
+            <article class="status-card">
+              <span>Style profile</span>
+              <strong id="style-summary">Not trained yet</strong>
+              <small id="style-metrics">Warmth -, Directness -, Average words -</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel panel-brain">
+          <div class="panel-heading">
+            <p class="panel-kicker">3. Agent</p>
+            <h2>Brain controls</h2>
+          </div>
+          <form id="brain-form" class="stack">
+            <label>
+              Agent name
+              <input id="agentName" name="name" type="text" placeholder="Morgan Agent" />
+            </label>
+            <label>
+              Mission
+              <input id="brainMission" name="mission" type="text" placeholder="Represent me with natural replies." />
+            </label>
+            <label>
+              Personality
+              <input id="brainPersonality" name="personality" type="text" placeholder="Warm, calm, and helpful" />
+            </label>
+            <div class="split-grid">
+              <label>
+                Default tone
+                <select id="brainTone" name="defaultTone">
+                  <option value="warm">Warm</option>
+                  <option value="friendly">Friendly</option>
+                  <option value="professional">Professional</option>
+                </select>
+              </label>
+              <label>
+                Response style
+                <select id="brainStyle" name="responseStyle">
+                  <option value="concise">Concise</option>
+                  <option value="detailed">Detailed</option>
+                  <option value="brief">Very brief</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Custom prompt
+              <textarea
+                id="brainPrompt"
+                name="customPrompt"
+                rows="4"
+                placeholder="Extra instructions for how the agent should think and reply."
+              ></textarea>
+            </label>
+            <button type="submit">Save agent brain</button>
+          </form>
+          <div class="response-box compact-box">
+            <div class="response-header">
+              <span>Active brain summary</span>
+              <span id="agent-status-badge">No agent yet</span>
+            </div>
+            <p id="agent-summary">Authenticate to create the built-in agent.</p>
+            <small id="agent-instructions">Brain instructions will appear here.</small>
+          </div>
+        </section>
+
+        <section class="panel panel-chat">
+          <div class="panel-heading">
+            <p class="panel-kicker">4. Message flow</p>
+            <h2>Simulate incoming messages</h2>
+          </div>
+          <form id="respond-form" class="stack">
+            <label>
+              Conversation ID
+              <input id="conversationId" name="conversationId" type="text" value="chat-main" required />
+            </label>
+            <label>
+              Sender name
+              <input id="senderName" name="senderName" type="text" placeholder="Who sent the message?" />
+            </label>
+            <label>
+              Incoming message
+              <textarea
+                id="incomingMessage"
+                name="input"
+                rows="5"
+                placeholder="Paste the message the assistant should process..."
+                required
+              ></textarea>
+            </label>
+            <button type="submit">Generate AI reply</button>
+          </form>
+          <div class="response-box">
+            <div class="response-header">
+              <span>Generated reply</span>
+              <span id="decision-badge">No decision yet</span>
+            </div>
+            <p id="generated-response">Your assistant response will appear here.</p>
+            <small id="context-summary">Memory context will appear here after a response.</small>
+          </div>
+        </section>
+
+        <section class="panel panel-voice">
+          <div class="panel-heading">
+            <p class="panel-kicker">5. Voice</p>
+            <h2>Built-in speaking and listening</h2>
+          </div>
+          <div class="actions-row">
+            <button id="start-listening" type="button">Start listening</button>
+            <button id="stop-listening" type="button" class="ghost">Stop listening</button>
+            <button id="speak-response" type="button" class="secondary">Speak last reply</button>
+          </div>
+          <div class="split-grid">
+            <label>
+              Voice
+              <select id="voiceSelect"></select>
+            </label>
+            <label class="toggle-row">
+              <span>Auto speak replies</span>
+              <input id="autoSpeak" type="checkbox" />
+            </label>
+          </div>
+          <div class="split-grid">
+            <label>
+              Rate
+              <input id="voiceRate" type="range" min="0.6" max="1.4" step="0.1" value="1" />
+            </label>
+            <label>
+              Pitch
+              <input id="voicePitch" type="range" min="0.7" max="1.4" step="0.1" value="1" />
+            </label>
+          </div>
+          <div class="info-strip">
+            <span>Voice status</span>
+            <strong id="voice-status">Voice idle</strong>
+          </div>
+        </section>
+
+        <section class="panel panel-train">
+          <div class="panel-heading">
+            <p class="panel-kicker">6. Learning</p>
+            <h2>Train the assistant on your style</h2>
+          </div>
+          <form id="train-form" class="stack">
+            <label>
+              Training conversation ID
+              <input id="trainingConversationId" name="conversationId" type="text" value="style-lab" required />
+            </label>
+            <label>
+              Your sample message
+              <textarea
+                id="trainingText"
+                name="text"
+                rows="5"
+                placeholder="Write an example message in your normal tone so the assistant can learn."
+                required
+              ></textarea>
+            </label>
+            <button type="submit" class="secondary">Store training memory</button>
+          </form>
+        </section>
+
+        <section class="panel panel-agent-memory">
+          <div class="panel-heading">
+            <p class="panel-kicker">7. Long-term</p>
+            <h2>Agent memory</h2>
+          </div>
+          <form id="agent-memory-form" class="stack">
+            <div class="split-grid">
+              <label>
+                Category
+                <input id="agentMemoryCategory" name="category" type="text" placeholder="style, people, rules" />
+              </label>
+              <label>
+                Title
+                <input id="agentMemoryTitle" name="title" type="text" placeholder="Key reminder" />
+              </label>
+            </div>
+            <label>
+              Memory content
+              <textarea
+                id="agentMemoryContent"
+                name="content"
+                rows="4"
+                placeholder="Store long-term facts the agent should keep in mind."
+                required
+              ></textarea>
+            </label>
+            <label>
+              Importance
+              <input id="agentMemoryImportance" name="importance" type="range" min="0.1" max="1" step="0.1" value="0.7" />
+            </label>
+            <button type="submit">Store agent memory</button>
+          </form>
+          <div id="agent-memory-list" class="memory-list">
+            <p class="empty-state">No long-term agent memory loaded yet.</p>
+          </div>
+        </section>
+
+        <section class="panel panel-memory">
+          <div class="panel-heading">
+            <p class="panel-kicker">8. Recall</p>
+            <h2>Conversation memory</h2>
+          </div>
+          <form id="memory-form" class="stack inline-form">
+            <label>
+              Conversation ID
+              <input id="memoryConversationId" name="conversationId" type="text" value="chat-main" />
+            </label>
+            <button type="submit" class="ghost">Load memory</button>
+          </form>
+          <div id="memory-list" class="memory-list">
+            <p class="empty-state">No memory loaded yet.</p>
+          </div>
+        </section>
+
+        <section class="panel panel-api">
+          <div class="panel-heading">
+            <p class="panel-kicker">9. API</p>
+            <h2>Built-in API reference</h2>
+          </div>
+          <div class="actions-row">
+            <button id="load-api-docs" type="button" class="ghost">Refresh API docs</button>
+          </div>
+          <div id="api-docs-list" class="api-docs-list">
+            <p class="empty-state">API docs not loaded yet.</p>
+          </div>
+        </section>
+
+        <section class="panel panel-activity">
+          <div class="panel-heading">
+            <p class="panel-kicker">10. Activity</p>
+            <h2>App event stream</h2>
+          </div>
+          <div id="activity-log" class="activity-log"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "ai-assistant-system",
+  "version": "1.0.0",
+  "description": "Autonomous personal AI communication assistant backend",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js"
+  },
+  "keywords": [
+    "ai",
+    "assistant",
+    "backend",
+    "communication"
+  ],
+  "license": "MIT"
+}
