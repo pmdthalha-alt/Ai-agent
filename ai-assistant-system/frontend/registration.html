@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant - Register</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .registration-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 500px;
+      padding: 40px;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #333;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    input:disabled {
+      background-color: #f5f5f5;
+      cursor: not-allowed;
+    }
+
+    .input-help {
+      font-size: 12px;
+      color: #999;
+      margin-top: 5px;
+    }
+
+    .error {
+      color: #e74c3c;
+      font-size: 12px;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .error.show {
+      display: block;
+    }
+
+    input.is-invalid {
+      border-color: #e74c3c;
+    }
+
+    .success-checkmark {
+      color: #27ae60;
+      font-size: 12px;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .success-checkmark.show {
+      display: block;
+    }
+
+    input.is-valid {
+      border-color: #27ae60;
+    }
+
+    .password-strength {
+      margin-top: 8px;
+      display: none;
+    }
+
+    .password-strength.show {
+      display: block;
+    }
+
+    .strength-bar {
+      height: 4px;
+      background-color: #e0e0e0;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s, background-color 0.3s;
+      background-color: #e74c3c;
+    }
+
+    .strength-fill.weak {
+      background-color: #e74c3c;
+      width: 25%;
+    }
+
+    .strength-fill.fair {
+      background-color: #f39c12;
+      width: 50%;
+    }
+
+    .strength-fill.good {
+      background-color: #3498db;
+      width: 75%;
+    }
+
+    .strength-fill.strong {
+      background-color: #27ae60;
+      width: 100%;
+    }
+
+    .strength-text {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background-color: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-primary:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .btn-secondary {
+      background-color: #e0e0e0;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background-color: #d0d0d0;
+    }
+
+    .alert {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      display: none;
+      animation: slideDown 0.3s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-error {
+      background-color: #fadbd8;
+      color: #c0392b;
+      border-left: 4px solid #e74c3c;
+    }
+
+    .alert-success {
+      background-color: #d5f4e6;
+      color: #27ae60;
+      border-left: 4px solid #27ae60;
+    }
+
+    .alert-info {
+      background-color: #d6eaf8;
+      color: #2980b9;
+      border-left: 4px solid #3498db;
+    }
+
+    .alert-warning {
+      background-color: #fdebd0;
+      color: #d68910;
+      border-left: 4px solid #f39c12;
+    }
+
+    .divider {
+      text-align: center;
+      margin: 20px 0;
+      position: relative;
+    }
+
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: #e0e0e0;
+    }
+
+    .divider span {
+      background-color: white;
+      padding: 0 10px;
+      position: relative;
+      color: #999;
+      font-size: 12px;
+    }
+
+    .form-section {
+      display: none;
+    }
+
+    .form-section.active {
+      display: block;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    .otp-input-container {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .otp-input {
+      width: 50px;
+      height: 50px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 600;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      transition: border-color 0.3s;
+    }
+
+    .otp-input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .otp-input.is-valid {
+      border-color: #27ae60;
+    }
+
+    .otp-input.is-invalid {
+      border-color: #e74c3c;
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .resend-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .resend-link a {
+      color: #667eea;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .resend-link a:hover {
+      text-decoration: underline;
+    }
+
+    .resend-link a:disabled,
+    .resend-link a.disabled {
+      color: #999;
+      cursor: not-allowed;
+      text-decoration: none;
+    }
+
+    .timer {
+      color: #999;
+      font-size: 12px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .loading {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      background-color: #667eea;
+      border-radius: 50%;
+      animation: loading 1.2s infinite;
+    }
+
+    @keyframes loading {
+      0%, 80%, 100% {
+        opacity: 0;
+      }
+      40% {
+        opacity: 1;
+      }
+    }
+
+    .progress-steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      background-color: #e0e0e0;
+      color: #999;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .step.active .step-number {
+      background-color: #667eea;
+      color: white;
+    }
+
+    .step.completed .step-number {
+      background-color: #27ae60;
+      color: white;
+    }
+
+    .step-title {
+      font-size: 12px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .step.active .step-title {
+      color: #667eea;
+      font-weight: 600;
+    }
+
+    @media (max-width: 480px) {
+      .registration-container {
+        padding: 20px;
+      }
+
+      .header h1 {
+        font-size: 22px;
+      }
+
+      .otp-input {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+
+      button {
+        padding: 10px;
+        font-size: 13px;
+      }
+    }
+
+    .success-page {
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background-color: #d5f4e6;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 40px;
+    }
+
+    .success-page h2 {
+      color: #27ae60;
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .success-page p {
+      color: #666;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="registration-container">
+    <!-- Progress Steps -->
+    <div class="progress-steps">
+      <div class="step active" data-step="1">
+        <div class="step-number">1</div>
+        <div class="step-title">Register</div>
+      </div>
+      <div class="step" data-step="2">
+        <div class="step-number">2</div>
+        <div class="step-title">Verify OTP</div>
+      </div>
+      <div class="step" data-step="3">
+        <div class="step-number">3</div>
+        <div class="step-title">Complete</div>
+      </div>
+    </div>
+
+    <!-- Alerts -->
+    <div id="alert" class="alert"></div>
+
+    <!-- Registration Form Section -->
+    <div id="registration-form" class="form-section active">
+      <div class="header">
+        <h1>Create Account</h1>
+        <p>Join our AI Assistant community</p>
+      </div>
+
+      <form id="reg-form">
+        <!-- Full Name Field -->
+        <div class="form-group">
+          <label for="fullName">
+            Full Name <span style="color: #e74c3c;">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="fullName" 
+            name="fullName" 
+            placeholder="John Doe"
+            required
+            autocomplete="name"
+          >
+          <div class="error" id="fullName-error"></div>
+          <div class="success-checkmark" id="fullName-success">✓ Valid name</div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+          <label for="email">
+            Email Address <span style="color: #e74c3c;">*</span>
+          </label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          >
+          <div class="error" id="email-error"></div>
+          <div class="success-checkmark" id="email-success">✓ Valid email</div>
+        </div>
+
+        <!-- Phone Number Field -->
+        <div class="form-group">
+          <label for="phone">
+            Phone Number <span style="color: #e74c3c;">*</span>
+          </label>
+          <input 
+            type="tel" 
+            id="phone" 
+            name="phone" 
+            placeholder="+1 (555) 123-4567"
+            required
+            autocomplete="tel"
+          >
+          <div class="input-help">Include country code (e.g., +1 for USA, +44 for UK)</div>
+          <div class="error" id="phone-error"></div>
+          <div class="success-checkmark" id="phone-success">✓ Valid phone</div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <label for="password">
+            Password <span style="color: #e74c3c;">*</span>
+          </label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            placeholder="Enter a strong password"
+            required
+            autocomplete="new-password"
+          >
+          <div class="input-help">At least 8 characters with uppercase, lowercase, numbers, and symbols</div>
+          <div class="password-strength" id="password-strength">
+            <div class="strength-bar">
+              <div class="strength-fill" id="strength-fill"></div>
+            </div>
+            <div class="strength-text" id="strength-text">Weak - Add more variety</div>
+          </div>
+          <div class="error" id="password-error"></div>
+        </div>
+
+        <!-- Confirm Password Field -->
+        <div class="form-group">
+          <label for="confirmPassword">
+            Confirm Password <span style="color: #e74c3c;">*</span>
+          </label>
+          <input 
+            type="password" 
+            id="confirmPassword" 
+            name="confirmPassword" 
+            placeholder="Confirm your password"
+            required
+            autocomplete="new-password"
+          >
+          <div class="error" id="confirmPassword-error"></div>
+          <div class="success-checkmark" id="confirmPassword-success">✓ Passwords match</div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="register-btn">
+          Register & Send OTP
+        </button>
+      </form>
+
+      <div class="divider">
+        <span>Already have an account?</span>
+      </div>
+      <button class="btn-secondary" style="width: 100%; margin-top: 10px;" onclick="window.location.href='/login.html'">
+        Sign In
+      </button>
+    </div>
+
+    <!-- OTP Verification Section -->
+    <div id="otp-form" class="form-section">
+      <div class="header">
+        <h1>Verify OTP</h1>
+        <p id="phone-display">Enter the 6-digit code sent to your phone</p>
+      </div>
+
+      <form id="otp-verify-form">
+        <div class="form-group">
+          <label>Enter OTP Code</label>
+          <div class="otp-input-container" id="otp-container">
+            <!-- OTP inputs will be generated by JavaScript -->
+          </div>
+          <div class="error" id="otp-error"></div>
+          <div class="timer" id="timer">Code expires in: <strong id="timer-count">5:00</strong></div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="verify-otp-btn">
+          Verify OTP
+        </button>
+
+        <div class="resend-link">
+          Didn't receive code?
+          <a href="#" id="resend-link">Resend OTP</a>
+          <div id="resend-timer" class="timer" style="display: none;">
+            Resend available in <strong id="resend-count">60</strong>s
+          </div>
+        </div>
+      </form>
+
+      <button class="btn-secondary" style="width: 100%; margin-top: 20px;" id="back-btn">
+        ← Back to Registration
+      </button>
+    </div>
+
+    <!-- Success Section -->
+    <div id="success-page" class="form-section success-page">
+      <div class="success-icon">✓</div>
+      <h2>Registration Complete!</h2>
+      <p>Your account has been successfully created. You can now log in to your dashboard.</p>
+      <div class="button-group">
+        <button class="btn-primary" onclick="window.location.href='/login.html'">
+          Go to Login
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Registration Form Controller
+     * Handles registration, validation, and OTP verification
+     */
+
+    class RegistrationController {
+      constructor() {
+        this.currentStep = 1;
+        this.userPhone = '';
+        this.otpCode = '';
+        this.otpTimer = null;
+        this.resendTimer = null;
+        this.resendCooldown = 0;
+        this.otpExpiryTime = null;
+
+        this.initializeEventListeners();
+      }
+
+      // ==================== INITIALIZATION ====================
+
+      initializeEventListeners() {
+        // Registration form
+        document.getElementById('reg-form').addEventListener('submit', (e) => this.handleRegisterSubmit(e));
+        document.getElementById('fullName').addEventListener('blur', () => this.validateField('fullName'));
+        document.getElementById('email').addEventListener('blur', () => this.validateField('email'));
+        document.getElementById('phone').addEventListener('blur', () => this.validateField('phone'));
+        document.getElementById('password').addEventListener('input', () => this.validatePassword());
+        document.getElementById('confirmPassword').addEventListener('blur', () => this.validateField('confirmPassword'));
+
+        // OTP form
+        document.getElementById('otp-verify-form').addEventListener('submit', (e) => this.handleOTPSubmit(e));
+        document.getElementById('resend-link').addEventListener('click', (e) => this.handleResendOTP(e));
+        document.getElementById('back-btn').addEventListener('click', () => this.goBackToRegistration());
+
+        // OTP input fields (will be generated)
+        this.setupOTPInputs();
+      }
+
+      setupOTPInputs() {
+        const container = document.getElementById('otp-container');
+        container.innerHTML = '';
+        for (let i = 0; i < 6; i++) {
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.maxLength = '1';
+          input.class = 'otp-input';
+          input.inputMode = 'numeric';
+          input.id = `otp-${i}`;
+          input.addEventListener('input', (e) => this.handleOTPInput(e, i));
+          input.addEventListener('keydown', (e) => this.handleOTPKeydown(e, i));
+          container.appendChild(input);
+        }
+      }
+
+      // ==================== VALIDATION ====================
+
+      validateField(fieldName) {
+        const value = document.getElementById(fieldName).value;
+        const errorElement = document.getElementById(`${fieldName}-error`);
+        const successElement = document.getElementById(`${fieldName}-success`);
+        const inputElement = document.getElementById(fieldName);
+
+        // Call validation API
+        fetch(`/api/validate/${fieldName}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ value })
+        })
+          .then(res => res.json())
+          .then(data => {
+            const isValid = data.valid;
+
+            if (isValid) {
+              errorElement.classList.remove('show');
+              successElement.classList.add('show');
+              inputElement.classList.remove('is-invalid');
+              inputElement.classList.add('is-valid');
+            } else {
+              errorElement.textContent = data.error;
+              errorElement.classList.add('show');
+              successElement.classList.remove('show');
+              inputElement.classList.remove('is-valid');
+              inputElement.classList.add('is-invalid');
+            }
+          })
+          .catch(err => {
+            console.error('Validation error:', err);
+            errorElement.textContent = 'Validation error';
+            errorElement.classList.add('show');
+            inputElement.classList.add('is-invalid');
+          });
+      }
+
+      validatePassword() {
+        const password = document.getElementById('password').value;
+        const strengthElement = document.getElementById('password-strength');
+        const strengthFill = document.getElementById('strength-fill');
+        const strengthText = document.getElementById('strength-text');
+
+        if (!password) {
+          strengthElement.classList.remove('show');
+          return;
+        }
+
+        fetch('/api/validate/password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ value: password })
+        })
+          .then(res => res.json())
+          .then(data => {
+            strengthElement.classList.add('show');
+            const score = data.strength || 0;
+            const level = data.strengthLevel || 'Weak';
+
+            // Update strength bar
+            strengthFill.className = 'strength-fill';
+            if (score < 40) {
+              strengthFill.classList.add('weak');
+            } else if (score < 60) {
+              strengthFill.classList.add('fair');
+            } else if (score < 80) {
+              strengthFill.classList.add('good');
+            } else {
+              strengthFill.classList.add('strong');
+            }
+
+            strengthText.textContent = `${level} - ${data.warnings?.[0] || 'Good password'}`;
+          });
+      }
+
+      // ==================== REGISTRATION ====================
+
+      handleRegisterSubmit(e) {
+        e.preventDefault();
+
+        const fullName = document.getElementById('fullName').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+
+        // Quick validation
+        if (!fullName || !email || !phone || !password || !confirmPassword) {
+          this.showAlert('Please fill in all fields', 'error');
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          this.showAlert('Passwords do not match', 'error');
+          return;
+        }
+
+        // Disable button
+        const btn = document.getElementById('register-btn');
+        btn.disabled = true;
+        btn.textContent = 'Sending OTP...';
+
+        // Register and send OTP
+        fetch('/api/auth/register-start', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fullName,
+            email,
+            phone,
+            password,
+            confirmPassword
+          })
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data.success) {
+              this.userPhone = phone;
+              this.showAlert(`OTP sent to ${data.maskedPhone}`, 'success');
+              this.goToOTPVerification();
+              this.startOTPTimer();
+            } else {
+              this.showAlert(data.error || 'Registration failed', 'error');
+              btn.disabled = false;
+              btn.textContent = 'Register & Send OTP';
+            }
+          })
+          .catch(err => {
+            console.error('Registration error:', err);
+            this.showAlert('Registration failed. Please try again.', 'error');
+            btn.disabled = false;
+            btn.textContent = 'Register & Send OTP';
+          });
+      }
+
+      // ==================== OTP VERIFICATION ====================
+
+      handleOTPInput(e, index) {
+        const input = e.target;
+        const value = input.value;
+
+        // Only allow numbers
+        if (!/^\d*$/.test(value)) {
+          input.value = '';
+          return;
+        }
+
+        // Move to next input
+        if (value.length === 1 && index < 5) {
+          document.getElementById(`otp-${index + 1}`).focus();
+        }
+
+        // Check if all filled
+        this.checkOTPComplete();
+      }
+
+      handleOTPKeydown(e, index) {
+        const input = e.target;
+
+        // Backspace - move to previous input
+        if (e.key === 'Backspace' && !input.value && index > 0) {
+          document.getElementById(`otp-${index - 1}`).focus();
+        }
+
+        // Arrow keys
+        if (e.key === 'ArrowRight' && index < 5) {
+          document.getElementById(`otp-${index + 1}`).focus();
+        }
+        if (e.key === 'ArrowLeft' && index > 0) {
+          document.getElementById(`otp-${index - 1}`).focus();
+        }
+      }
+
+      checkOTPComplete() {
+        let code = '';
+        for (let i = 0; i < 6; i++) {
+          code += document.getElementById(`otp-${i}`).value;
+        }
+
+        if (code.length === 6) {
+          this.otpCode = code;
+          // Auto-verify
+          setTimeout(() => this.submitOTP(), 500);
+        }
+      }
+
+      handleOTPSubmit(e) {
+        e.preventDefault();
+        this.submitOTP();
+      }
+
+      submitOTP() {
+        let code = '';
+        for (let i = 0; i < 6; i++) {
+          code += document.getElementById(`otp-${i}`).value;
+        }
+
+        if (code.length !== 6) {
+          this.showAlert('Please enter all 6 digits', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('verify-otp-btn');
+        btn.disabled = true;
+        btn.textContent = 'Verifying...';
+
+        fetch('/api/auth/verify-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone: this.userPhone,
+            code: code
+          })
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data.valid) {
+              this.showAlert('OTP verified successfully!', 'success');
+              clearInterval(this.otpTimer);
+              clearInterval(this.resendTimer);
+              setTimeout(() => this.goToSuccess(), 1000);
+            } else {
+              this.showAlert(data.error || 'Invalid OTP', 'error');
+              document.getElementById('otp-error').textContent = data.error;
+              document.getElementById('otp-error').classList.add('show');
+
+              // Add shake animation
+              document.querySelectorAll('.otp-input').forEach(input => {
+                input.classList.add('is-invalid');
+              });
+
+              btn.disabled = false;
+              btn.textContent = 'Verify OTP';
+            }
+          })
+          .catch(err => {
+            console.error('OTP verification error:', err);
+            this.showAlert('Verification failed. Please try again.', 'error');
+            btn.disabled = false;
+            btn.textContent = 'Verify OTP';
+          });
+      }
+
+      handleResendOTP(e) {
+        e.preventDefault();
+
+        if (this.resendCooldown > 0) {
+          this.showAlert(`Please wait ${this.resendCooldown}s before resending`, 'info');
+          return;
+        }
+
+        const link = document.getElementById('resend-link');
+        link.textContent = 'Sending...';
+        link.style.pointerEvents = 'none';
+
+        fetch('/api/auth/resend-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone: this.userPhone })
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data.success) {
+              this.showAlert('OTP resent successfully!', 'success');
+              clearInterval(this.otpTimer);
+              this.startOTPTimer();
+              this.startResendCooldown();
+
+              // Clear OTP inputs
+              for (let i = 0; i < 6; i++) {
+                document.getElementById(`otp-${i}`).value = '';
+                document.getElementById(`otp-${i}`).classList.remove('is-invalid');
+              }
+            } else {
+              this.showAlert(data.error || 'Failed to resend OTP', 'error');
+              link.textContent = 'Resend OTP';
+              link.style.pointerEvents = 'auto';
+            }
+          })
+          .catch(err => {
+            console.error('Resend error:', err);
+            this.showAlert('Failed to resend OTP', 'error');
+            link.textContent = 'Resend OTP';
+            link.style.pointerEvents = 'auto';
+          });
+      }
+
+      startOTPTimer() {
+        this.otpExpiryTime = Date.now() + (5 * 60 * 1000); // 5 minutes
+
+        this.otpTimer = setInterval(() => {
+          const remaining = Math.max(0, this.otpExpiryTime - Date.now());
+          const minutes = Math.floor(remaining / 60000);
+          const seconds = Math.floor((remaining % 60000) / 1000);
+
+          const timerDisplay = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+          document.getElementById('timer-count').textContent = timerDisplay;
+
+          if (remaining <= 0) {
+            clearInterval(this.otpTimer);
+            this.showAlert('OTP has expired. Please request a new one.', 'error');
+            document.getElementById('verify-otp-btn').disabled = true;
+          }
+        }, 1000);
+      }
+
+      startResendCooldown() {
+        this.resendCooldown = 60;
+        const timer = document.getElementById('resend-timer');
+        timer.style.display = 'block';
+
+        this.resendTimer = setInterval(() => {
+          this.resendCooldown--;
+          document.getElementById('resend-count').textContent = this.resendCooldown;
+
+          if (this.resendCooldown <= 0) {
+            clearInterval(this.resendTimer);
+            timer.style.display = 'none';
+            document.getElementById('resend-link').style.pointerEvents = 'auto';
+            document.getElementById('resend-link').textContent = 'Resend OTP';
+          }
+        }, 1000);
+      }
+
+      // ==================== NAVIGATION ====================
+
+      goToOTPVerification() {
+        this.currentStep = 2;
+        this.updateSteps();
+
+        document.getElementById('registration-form').classList.remove('active');
+        document.getElementById('otp-form').classList.add('active');
+
+        document.getElementById('phone-display').textContent = `Enter the 6-digit code sent to ${this.maskPhone(this.userPhone)}`;
+        document.getElementById('otp-${0}').focus();
+      }
+
+      goToSuccess() {
+        this.currentStep = 3;
+        this.updateSteps();
+
+        document.getElementById('otp-form').classList.remove('active');
+        document.getElementById('success-page').classList.add('active');
+      }
+
+      goBackToRegistration() {
+        if (confirm('Are you sure? Your registration data will be lost.')) {
+          this.currentStep = 1;
+          this.updateSteps();
+
+          document.getElementById('otp-form').classList.remove('active');
+          document.getElementById('registration-form').classList.add('active');
+
+          clearInterval(this.otpTimer);
+          clearInterval(this.resendTimer);
+
+          // Clear form
+          document.getElementById('reg-form').reset();
+        }
+      }
+
+      updateSteps() {
+        document.querySelectorAll('.step').forEach((step, index) => {
+          step.classList.remove('active', 'completed');
+
+          if (index + 1 === this.currentStep) {
+            step.classList.add('active');
+          } else if (index + 1 < this.currentStep) {
+            step.classList.add('completed');
+          }
+        });
+      }
+
+      // ==================== UTILITIES ====================
+
+      showAlert(message, type = 'info') {
+        const alert = document.getElementById('alert');
+        alert.textContent = message;
+        alert.className = `alert show alert-${type}`;
+
+        setTimeout(() => {
+          alert.classList.remove('show');
+        }, 5000);
+      }
+
+      maskPhone(phone) {
+        const cleaned = phone.replace(/[^\d]/g, '');
+        if (cleaned.length < 4) return '****';
+        return cleaned.slice(0, -4).replace(/\d/g, '*') + cleaned.slice(-4);
+      }
+    }
+
+    // Initialize
+    window.registrationController = new RegistrationController();
+  </script>
+</body>
+</html>

@@ -5,16 +5,36 @@ const { URL } = require("url");
 
 const config = require("./config");
 const { sendJson, sendNoContent } = require("./utils/http");
-const logger = require("./utils/logger");
+const logger = require("./utils/advanced_logger");
 const authRoutes = require("./routes/auth");
 const aiRoutes = require("./routes/ai");
 const apiRoutes = require("./routes/api");
 const agentRoutes = require("./routes/agent");
 const memoryRoutes = require("./routes/memory");
 const systemRoutes = require("./routes/system");
+const systemAdvancedRoutes = require("./routes/system_advanced");
+const webhookRoutes = require("./routes/webhooks");
+const voiceRoutes = require("./routes/voice");
+const mcpRoutes = require("./routes/mcp");
 const { initializeStore } = require("./database/jsonStore");
 
-const routes = [...authRoutes, ...aiRoutes, ...agentRoutes, ...apiRoutes, ...memoryRoutes, ...systemRoutes];
+// Import new services
+const systemStateService = require("./services/system_state_service");
+const automationService = require("./services/automation_service");
+const authMiddleware = require("./middleware/auth_middleware");
+
+const routes = [
+  ...authRoutes,
+  ...aiRoutes,
+  ...agentRoutes,
+  ...apiRoutes,
+  ...memoryRoutes,
+  ...systemRoutes,
+  ...systemAdvancedRoutes,
+  ...webhookRoutes,
+  ...voiceRoutes,
+  ...mcpRoutes
+];
 const frontendDirectory = path.join(__dirname, "..", "frontend");
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
@@ -47,6 +67,39 @@ async function serveFrontendAsset(response, pathname) {
 async function bootstrap() {
   await initializeStore();
 
+  // Initialize system state
+  const systemState = await systemStateService.initialize();
+  await logger.info("System state initialized");
+
+  // Start system
+  await systemStateService.start();
+  await logger.info("System started");
+
+  // Start automation loop
+  await automationService.start();
+  await logger.info("Automation service started");
+
+  // Clean up expired tokens periodically
+  setInterval(async () => {
+    try {
+      await authMiddleware.cleanupExpiredTokens();
+    } catch (error) {
+      await logger.error("Token cleanup error", { error: error.message });
+    }
+  }, 60 * 60 * 1000); // Every hour
+
+  // Check optimization needs periodically
+  setInterval(async () => {
+    try {
+      const optimization = await systemStateService.checkOptimizationNeeded();
+      if (optimization.needsOptimization) {
+        await logger.warn("Optimization needed", { suggestions: optimization.suggestions });
+      }
+    } catch (error) {
+      await logger.error("Optimization check error", { error: error.message });
+    }
+  }, 30 * 60 * 1000); // Every 30 minutes
+
   const server = http.createServer(async (request, response) => {
     const requestUrl = new URL(request.url, `http://${request.headers.host || "localhost"}`);
     const pathname = requestUrl.pathname;
@@ -61,11 +114,18 @@ async function bootstrap() {
     }
 
     if (pathname === "/health" && method === "GET") {
+      const status = await systemStateService.getStatus();
       return sendJson(response, 200, {
         status: "ok",
         service: config.appName,
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
+        systemStatus: status
       });
+    }
+
+    if (pathname === "/diagnostics" && method === "GET") {
+      const diagnostics = await systemStateService.getDiagnostics();
+      return sendJson(response, 200, diagnostics);
     }
 
     const route = routes.find((candidate) => candidate.method === method && candidate.path === pathname);
@@ -104,17 +164,29 @@ async function bootstrap() {
     }
   });
 
-  server.listen(config.port, () => {
-    logger.info("AI assistant backend started", {
+  server.listen(config.port, async () => {
+    await logger.info("AI assistant backend started", {
       port: config.port,
       environment: config.environment
     });
 
     console.log(`${config.appName} listening on http://localhost:${config.port}`);
   });
+
+  // Graceful shutdown
+  process.on("SIGINT", async () => {
+    await logger.info("Shutting down gracefully...");
+    await automationService.stop();
+    await systemStateService.stop();
+    server.close(() => {
+      console.log("Server closed");
+      process.exit(0);
+    });
+  });
 }
 
-bootstrap().catch((error) => {
+bootstrap().catch(async (error) => {
   console.error("Failed to start server:", error);
+  await logger.error("Bootstrap error", { error: error.message });
   process.exit(1);
 });

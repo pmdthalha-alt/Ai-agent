@@ -1,0 +1,103 @@
+{
+  "name": "ai-assistant-backend",
+  "version": "1.0.0",
+  "description": "Intelligent AI communication assistant with personality learning and decision making",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js --watch .",
+    "test": "jest --coverage",
+    "test:unit": "jest --testPathPattern=unit",
+    "test:integration": "jest --testPathPattern=integration",
+    "test:load": "jest --testPathPattern=load",
+    "test:watch": "jest --watch",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "backup": "node utils/backup-cli.js",
+    "docker:build": "docker build -t ai-assistant:latest .",
+    "docker:run": "docker run -p 3000:3000 ai-assistant:latest",
+    "docker:compose:up": "docker-compose up -d",
+    "docker:compose:down": "docker-compose down",
+    "docker:compose:logs": "docker-compose logs -f",
+    "docs:serve": "swagger-ui-express ./docs/openapi.yaml"
+  },
+  "keywords": [
+    "ai",
+    "assistant",
+    "chatbot",
+    "nodejs",
+    "machine-learning"
+  ],
+  "author": "Mohammed AI Agent Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "dotenv": "^16.3.1",
+    "axios": "^1.6.0",
+    "uuid": "^9.0.0",
+    "bcrypt": "^5.1.1",
+    "jsonwebtoken": "^9.1.0",
+    "node-cache": "^5.1.2",
+    "redis": "^4.6.10",
+    "compression": "^1.7.4",
+    "helmet": "^7.1.0",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2",
+    "morgan": "^1.10.0",
+    "winston": "^3.11.0",
+    "dayjs": "^1.11.10",
+    "qs": "^6.11.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-mock-extended": "^3.0.5",
+    "supertest": "^6.3.3",
+    "nodemon": "^3.0.1",
+    "eslint": "^8.53.0",
+    "prettier": "^3.1.0",
+    "swagger-ui-express": "^5.0.0",
+    "artillery": "^2.0.0",
+    "autocannon": "^7.10.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coveragePathIgnorePatterns": [
+      "/node_modules/",
+      "/tests/"
+    ],
+    "collectCoverageFrom": [
+      "services/**/*.js",
+      "controllers/**/*.js",
+      "utils/**/*.js",
+      "middleware/**/*.js",
+      "!**/*.test.js"
+    ],
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ]
+  },
+  "eslintConfig": {
+    "env": {
+      "node": true,
+      "es2020": true
+    },
+    "extends": "eslint:recommended",
+    "parserOptions": {
+      "ecmaVersion": 2020
+    },
+    "rules": {
+      "no-console": "off",
+      "no-unused-vars": [
+        "error",
+        {
+          "argsIgnorePattern": "^_"
+        }
+      ]
+    }
+  }
+}

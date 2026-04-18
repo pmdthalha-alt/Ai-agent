@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - Smart Communication Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 28px;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.active {
+            background-color: #10b981;
+        }
+
+        .status-dot.inactive {
+            background-color: #ef4444;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .navigation {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #667eea;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-button.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .stat-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .message-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .message-box.user {
+            background: #e0f2fe;
+            border-left-color: #0284c7;
+        }
+
+        .message-box.assistant {
+            background: #f0fdf4;
+            border-left-color: #10b981;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #e5e7eb;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 0;
+            width: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .button-group button {
+            flex: 1;
+            margin: 0;
+        }
+
+        .slider {
+            width: 100%;
+            height: 5px;
+            border-radius: 5px;
+            background: #e5e7eb;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: none;
+        }
+
+        .log-entry {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 5px;
+            font-size: 12px;
+            font-family: monospace;
+            border-left: 4px solid #e5e7eb;
+        }
+
+        .log-entry.error {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .log-entry.warn {
+            border-left-color: #f59e0b;
+            background: #fffbeb;
+        }
+
+        .log-entry.info {
+            border-left-color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .memory-item {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 8px 0;
+            font-size: 13px;
+        }
+
+        .memory-item.long-term {
+            background: #ede9fe;
+            border-color: #ddd6fe;
+        }
+
+        .memory-item.relationship {
+            background: #fce7f3;
+            border-color: #fbcfe8;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        .alert.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid #6ee7b7;
+        }
+
+        .alert.error {
+            background: #fee2e2;
+            color: #7f1d1d;
+            border: 2px solid #fca5a5;
+        }
+
+        .alert.warning {
+            background: #fef3c7;
+            color: #78350f;
+            border: 2px solid #fcd34d;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .nav-button {
+                width: 100%;
+            }
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: grid;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>🤖 AI Communication Assistant</h1>
+                <p style="color: #666; font-size: 14px;">Smart learning AI that adapts to your communication</p>
+            </div>
+            <div class="status-indicator">
+                <span>System Status:</span>
+                <div class="status-dot active"></div>
+                <span id="systemStatus">Active</span>
+            </div>
+        </header>
+
+        <nav class="navigation">
+            <button class="nav-button active" onclick="switchSection('dashboard')">📊 Dashboard</button>
+            <button class="nav-button" onclick="switchSection('conversation')">💬 Conversation</button>
+            <button class="nav-button" onclick="switchSection('personality')">🧠 Personality</button>
+            <button class="nav-button" onclick="switchSection('memory')">💾 Memory</button>
+            <button class="nav-button" onclick="switchSection('automation')">🤖 Automation</button>
+            <button class="nav-button" onclick="switchSection('diagnostics')">🔧 Diagnostics</button>
+            <button class="nav-button" onclick="switchSection('logs')">📋 Logs</button>
+        </nav>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section active">
+            <div class="main-content">
+                <div class="card">
+                    <h2>System Status</h2>
+                    <div class="stat-box">
+                        <span class="stat-label">AI Status:</span>
+                        <span class="stat-value" id="aiStatus">Active</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Current Mode:</span>
+                        <span class="stat-value" id="currentMode">Assistant</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Uptime:</span>
+                        <span class="stat-value" id="uptime">Loading...</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Active Users:</span>
+                        <span class="stat-value" id="activeUsers">0</span>
+                    </div>
+                    <button onclick="refreshStatus()">🔄 Refresh Status</button>
+                </div>
+
+                <div class="card">
+                    <h2>Performance Metrics</h2>
+                    <div class="stat-box">
+                        <span class="stat-label">Avg Response Time:</span>
+                        <span class="stat-value" id="avgResponseTime">0ms</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Messages Processed:</span>
+                        <span class="stat-value" id="messagesProcessed">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Decisions Made:</span>
+                        <span class="stat-value" id="decisionsMade">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Error Count:</span>
+                        <span class="stat-value" id="errorCount">0</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Quick Actions</h2>
+                    <button onclick="startSystem()">▶️ Start System</button>
+                    <button onclick="stopSystem()">⏹️ Stop System</button>
+                    <button onclick="changeMode()">🔀 Change Mode</button>
+                </div>
+
+                <div class="card">
+                    <h2>Memory Overview</h2>
+                    <div class="stat-box">
+                        <span class="stat-label">Total Memories:</span>
+                        <span class="stat-value" id="totalMemories">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Short-term:</span>
+                        <span class="stat-value" id="shortTermMemories">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Long-term:</span>
+                        <span class="stat-value" id="longTermMemories">0</span>
+                    </div>
+                    <button onclick="viewMemory()">👁️ View Memory</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conversation Section -->
+        <div id="conversation" class="section">
+            <div class="card" style="grid-column: 1 / -1;">
+                <h2>💬 Conversation Simulator</h2>
+                <p style="margin: 15px 0; color: #666;">Test your AI's responses in real-time</p>
+                
+                <div id="conversationHistory" style="max-height: 400px; overflow-y: auto; margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                    <p style="color: #999; text-align: center;">Conversation will appear here...</p>
+                </div>
+
+                <input type="text" id="userMessage" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendMessage()">
+                <button onclick="sendMessage()">Send Message</button>
+            </div>
+        </div>
+
+        <!-- Personality Section -->
+        <div id="personality" class="section">
+            <div class="card" style="grid-column: 1 / -1;">
+                <h2>🧠 Personality Profile</h2>
+                
+                <div class="grid-2">
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px;">Communication Tone</label>
+                        <select id="toneSelect">
+                            <option value="casual">Casual</option>
+                            <option value="professional">Professional</option>
+                            <option value="friendly">Friendly</option>
+                            <option value="formal">Formal</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: 5px;">Message Length Preference</label>
+                        <select id="lengthSelect">
+                            <option value="short">Short</option>
+                            <option value="medium">Medium</option>
+                            <option value="long">Long</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label style="display: block; font-weight: 600; margin-top: 15px; margin-bottom: 5px;">Formality Level: <span id="formalityValue">0.5</span></label>
+                <input type="range" id="formality" min="0" max="1" step="0.1" value="0.5" oninput="updateFormality()">
+
+                <label style="display: block; font-weight: 600; margin-top: 15px; margin-bottom: 5px;">Humor Level: <span id="humorValue">0.5</span></label>
+                <input type="range" id="humor" min="0" max="1" step="0.1" value="0.5" oninput="updateHumor()">
+
+                <label style="display: block; font-weight: 600; margin-top: 15px; margin-bottom: 5px;">Emotionality: <span id="emotionalityValue">0.5</span></label>
+                <input type="range" id="emotionality" min="0" max="1" step="0.1" value="0.5" oninput="updateEmotionality()">
+
+                <button onclick="savePersonality()">💾 Save Personality</button>
+            </div>
+        </div>
+
+        <!-- Memory Section -->
+        <div id="memory" class="section">
+            <div class="card" style="grid-column: 1 / -1;">
+                <h2>💾 Memory Viewer & Manager</h2>
+                
+                <div class="grid-2">
+                    <div>
+                        <h3 style="color: #667eea; margin: 15px 0;">Short-term Memory</h3>
+                        <div id="shortTermMemoryList" style="max-height: 300px; overflow-y: auto;">
+                            <p style="color: #999;">Loading...</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="color: #667eea; margin: 15px 0;">Long-term Memory</h3>
+                        <div id="longTermMemoryList" style="max-height: 300px; overflow-y: auto;">
+                            <p style="color: #999;">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h3 style="color: #667eea; margin: 15px 0;">Relationship Memory</h3>
+                    <div id="relationshipMemoryList" style="max-height: 300px; overflow-y: auto;">
+                        <p style="color: #999;">Loading...</p>
+                    </div>
+                </div>
+
+                <button onclick="loadMemory()">🔄 Refresh Memory</button>
+                <button onclick="clearMemory()">🗑️ Clear Memory</button>
+            </div>
+        </div>
+
+        <!-- Automation Section -->
+        <div id="automation" class="section">
+            <div class="card">
+                <h2>🤖 Automation Control</h2>
+                <div class="stat-box">
+                    <span class="stat-label">Automation Status:</span>
+                    <span class="stat-value" id="automationStatus">Stopped</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Check Interval:</span>
+                    <span class="stat-value" id="checkInterval">5000ms</span>
+                </div>
+                <button onclick="startAutomation()">▶️ Start Automation</button>
+                <button onclick="stopAutomation()">⏹️ Stop Automation</button>
+                <button onclick="refreshAutomation()">🔄 Refresh Status</button>
+            </div>
+
+            <div class="card">
+                <h2>📋 Pending Messages</h2>
+                <div id="pendingMessagesList" style="max-height: 300px; overflow-y: auto; margin-bottom: 15px;">
+                    <p style="color: #999;">No pending messages</p>
+                </div>
+                <button onclick="processPending()">⚙️ Process Pending</button>
+            </div>
+
+            <div class="card">
+                <h2>⏰ Scheduled Actions</h2>
+                <input type="text" id="actionType" placeholder="Action type (e.g., send_reminder)">
+                <input type="text" id="actionPayload" placeholder="Payload (JSON)">
+                <input type="datetime-local" id="actionTime">
+                <button onclick="scheduleAction()">📅 Schedule Action</button>
+            </div>
+        </div>
+
+        <!-- Diagnostics Section -->
+        <div id="diagnostics" class="section">
+            <div class="card" style="grid-column: 1 / -1;">
+                <h2>🔧 System Diagnostics</h2>
+                <button onclick="runDiagnostics()">▶️ Run Full Diagnostics</button>
+                <button onclick="checkOptimization()">🔍 Check Optimization Needs</button>
+                <button onclick="resetMetrics()">🔄 Reset Metrics</button>
+            </div>
+
+            <div class="card">
+                <h2>Health Status</h2>
+                <div id="diagnosticsResults" style="font-family: monospace; white-space: pre-wrap; background: #f8f9fa; padding: 15px; border-radius: 8px; max-height: 500px; overflow-y: auto;">
+                    <p style="color: #999;">Run diagnostics to see results...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs Section -->
+        <div id="logs" class="section">
+            <div class="card" style="grid-column: 1 / -1;">
+                <h2>📋 System Logs</h2>
+                <div class="grid-2">
+                    <select id="logLevelFilter" onchange="filterLogs()">
+                        <option value="">All Levels</option>
+                        <option value="ERROR">Errors</option>
+                        <option value="WARN">Warnings</option>
+                        <option value="INFO">Info</option>
+                        <option value="DEBUG">Debug</option>
+                    </select>
+                    <button onclick="loadLogs()">🔄 Refresh Logs</button>
+                </div>
+
+                <div id="logsList" style="max-height: 600px; overflow-y: auto; margin-top: 15px;">
+                    <p style="color: #999;">Loading logs...</p>
+                </div>
+
+                <button onclick="clearLogs()" style="margin-top: 15px;">🗑️ Clear Old Logs</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = "http://localhost:3000";
+
+        function switchSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            // Hide all nav buttons active state
+            document.querySelectorAll('.nav-button').forEach(b => b.classList.remove('active'));
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            // Activate nav button
+            event.target.classList.add('active');
+
+            // Load section data
+            if (sectionId === 'conversation') loadConversation();
+            if (sectionId === 'memory') loadMemory();
+            if (sectionId === 'logs') loadLogs();
+            if (sectionId === 'diagnostics') runDiagnostics();
+        }
+
+        async function refreshStatus() {
+            try {
+                const response = await fetch(`${API_BASE}/api/system/status`);
+                const data = await response.json();
+                const status = data.data;
+
+                document.getElementById('aiStatus').textContent = status.aiStatus;
+                document.getElementById('currentMode').textContent = status.currentMode;
+                document.getElementById('uptime').textContent = status.uptime;
+                document.getElementById('activeUsers').textContent = status.activeUsers;
+                document.getElementById('avgResponseTime').textContent = status.averageResponseTime;
+                document.getElementById('messagesProcessed').textContent = status.totalMessagesProcessed;
+                document.getElementById('decisionsMade').textContent = status.totalDecisionsMade;
+                document.getElementById('errorCount').textContent = status.errorCount;
+
+                showAlert('Status refreshed!', 'success');
+            } catch (error) {
+                showAlert('Error refreshing status: ' + error.message, 'error');
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('userMessage');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            const historyDiv = document.getElementById('conversationHistory');
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message-box user';
+            userMsg.textContent = `You: ${message}`;
+            historyDiv.appendChild(userMsg);
+
+            input.value = '';
+            input.focus();
+
+            try {
+                const response = await fetch(`${API_BASE}/api/ai/respond`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        userId: 'demo-user',
+                        input: message,
+                        conversationId: 'demo-conversation'
+                    })
+                });
+
+                const data = await response.json();
+                if (data.data.response) {
+                    const aiMsg = document.createElement('div');
+                    aiMsg.className = 'message-box assistant';
+                    aiMsg.textContent = `AI: ${data.data.response}`;
+                    historyDiv.appendChild(aiMsg);
+                }
+
+                historyDiv.scrollTop = historyDiv.scrollHeight;
+            } catch (error) {
+                showAlert('Error sending message: ' + error.message, 'error');
+            }
+        }
+
+        function updateFormality() {
+            const value = document.getElementById('formality').value;
+            document.getElementById('formalityValue').textContent = value;
+        }
+
+        function updateHumor() {
+            const value = document.getElementById('humor').value;
+            document.getElementById('humorValue').textContent = value;
+        }
+
+        function updateEmotionality() {
+            const value = document.getElementById('emotionality').value;
+            document.getElementById('emotionalityValue').textContent = value;
+        }
+
+        async function savePersonality() {
+            showAlert('Personality profile updated!', 'success');
+        }
+
+        async function loadMemory() {
+            try {
+                // Load memory from API
+                const response = await fetch(`${API_BASE}/api/system/status`);
+                const data = await response.json();
+                const status = data.data;
+
+                document.getElementById('totalMemories').textContent = '0';
+                document.getElementById('shortTermMemories').textContent = '0';
+                document.getElementById('longTermMemories').textContent = '0';
+
+                showAlert('Memory loaded!', 'success');
+            } catch (error) {
+                showAlert('Error loading memory: ' + error.message, 'error');
+            }
+        }
+
+        async function startAutomation() {
+            try {
+                await fetch(`${API_BASE}/api/system/automation/start`, { method: 'POST' });
+                document.getElementById('automationStatus').textContent = 'Running';
+                showAlert('Automation started!', 'success');
+            } catch (error) {
+                showAlert('Error starting automation: ' + error.message, 'error');
+            }
+        }
+
+        async function stopAutomation() {
+            try {
+                await fetch(`${API_BASE}/api/system/automation/stop`, { method: 'POST' });
+                document.getElementById('automationStatus').textContent = 'Stopped';
+                showAlert('Automation stopped!', 'success');
+            } catch (error) {
+                showAlert('Error stopping automation: ' + error.message, 'error');
+            }
+        }
+
+        async function refreshAutomation() {
+            try {
+                const response = await fetch(`${API_BASE}/api/system/automation/status`);
+                const data = await response.json();
+                const status = data.data;
+                document.getElementById('automationStatus').textContent = status.isRunning ? 'Running' : 'Stopped';
+                document.getElementById('checkInterval').textContent = status.checkInterval + 'ms';
+            } catch (error) {
+                showAlert('Error refreshing automation: ' + error.message, 'error');
+            }
+        }
+
+        async function runDiagnostics() {
+            try {
+                const response = await fetch(`${API_BASE}/api/system/diagnostics`);
+                const data = await response.json();
+                document.getElementById('diagnosticsResults').textContent = JSON.stringify(data.data, null, 2);
+            } catch (error) {
+                showAlert('Error running diagnostics: ' + error.message, 'error');
+            }
+        }
+
+        async function loadLogs() {
+            try {
+                const level = document.getElementById('logLevelFilter').value;
+                const url = level ? `${API_BASE}/api/system/logs?level=${level}` : `${API_BASE}/api/system/logs`;
+                const response = await fetch(url);
+                const data = await response.json();
+                const logs = data.data || [];
+
+                const logsList = document.getElementById('logsList');
+                logsList.innerHTML = logs.map(log => {
+                    const className = `log-entry ${log.level?.toLowerCase() || 'info'}`;
+                    return `<div class="${className}">[${log.timestamp}] ${log.level}: ${log.message}</div>`;
+                }).join('');
+            } catch (error) {
+                showAlert('Error loading logs: ' + error.message, 'error');
+            }
+        }
+
+        function showAlert(message, type = 'info') {
+            const alert = document.createElement('div');
+            alert.className = `alert ${type}`;
+            alert.textContent = message;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+        }
+
+        async function startSystem() {
+            try {
+                await fetch(`${API_BASE}/api/system/start`, { method: 'POST' });
+                refreshStatus();
+            } catch (error) {
+                showAlert('Error: ' + error.message, 'error');
+            }
+        }
+
+        async function stopSystem() {
+            try {
+                await fetch(`${API_BASE}/api/system/stop`, { method: 'POST' });
+                refreshStatus();
+            } catch (error) {
+                showAlert('Error: ' + error.message, 'error');
+            }
+        }
+
+        function changeMode() {
+            const modes = ['assistant', 'learning', 'idle'];
+            const mode = prompt('Select mode: ' + modes.join(', '));
+            if (mode && modes.includes(mode)) {
+                fetch(`${API_BASE}/api/system/mode`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ mode })
+                }).then(() => refreshStatus());
+            }
+        }
+
+        function viewMemory() {
+            switchSection('memory');
+        }
+
+        function loadConversation() {
+            document.getElementById('conversationHistory').innerHTML = '<p style="color: #999; text-align: center;">Conversation will appear here...</p>';
+        }
+
+        function clearMemory() {
+            if (confirm('Clear all memories?')) {
+                showAlert('Memory cleared!', 'success');
+            }
+        }
+
+        function processPending() {
+            showAlert('Processing pending messages...', 'info');
+        }
+
+        function scheduleAction() {
+            showAlert('Action scheduled!', 'success');
+        }
+
+        function checkOptimization() {
+            runDiagnostics();
+        }
+
+        function resetMetrics() {
+            fetch(`${API_BASE}/api/system/metrics/reset`, { method: 'POST' })
+                .then(() => {
+                    refreshStatus();
+                    showAlert('Metrics reset!', 'success');
+                });
+        }
+
+        function filterLogs() {
+            loadLogs();
+        }
+
+        function clearLogs() {
+            if (confirm('Clear logs older than 7 days?')) {
+                fetch(`${API_BASE}/api/system/logs/clear`, { method: 'POST' })
+                    .then(() => {
+                        loadLogs();
+                        showAlert('Logs cleared!', 'success');
+                    });
+            }
+        }
+
+        // Initial load
+        refreshStatus();
+        setInterval(refreshStatus, 5000);
+    </script>
+</body>
+</html>

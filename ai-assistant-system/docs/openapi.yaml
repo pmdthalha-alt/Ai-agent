@@ -1,0 +1,468 @@
+openapi: 3.0.0
+info:
+  title: AI Communication Assistant API
+  version: 1.0.0
+  description: 'Intelligent AI communication assistant with personality learning, decision making, and memory system'
+  contact:
+    name: Support
+    email: support@example.com
+
+servers:
+  - url: http://localhost:3000/api
+    description: Development Server
+  - url: https://api.example.com/api
+    description: Production Server
+
+paths:
+  /ai/chat:
+    post:
+      summary: Send message and get AI response
+      tags:
+        - AI Chat
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - message
+              properties:
+                message:
+                  type: string
+                  description: User message
+                  minLength: 1
+                  maxLength: 5000
+                conversationId:
+                  type: string
+                  description: Conversation ID for context
+                userId:
+                  type: string
+                  description: User ID
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  response:
+                    type: string
+                    description: AI response
+                  decision:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                        enum: [RESPOND, WAIT, IGNORE]
+                      confidence:
+                        type: number
+                      factors:
+                        type: object
+                  metadata:
+                    type: object
+                    properties:
+                      processingTime:
+                        type: number
+                      model:
+                        type: string
+                      tokens:
+                        type: object
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '429':
+          $ref: '#/components/responses/RateLimitError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /auth/login:
+    post:
+      summary: Login user
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 6
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    description: JWT authentication token
+                  user:
+                    $ref: '#/components/schemas/User'
+
+  /auth/register:
+    post:
+      summary: Register new user
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+                - name
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+                name:
+                  type: string
+                  minLength: 2
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  user:
+                    $ref: '#/components/schemas/User'
+
+  /system/status:
+    get:
+      summary: Get system status
+      tags:
+        - System
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: System status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [healthy, fair, poor]
+                  uptime:
+                    type: number
+                  activeUsers:
+                    type: number
+                  totalMessages:
+                    type: number
+                  errorCount:
+                    type: number
+
+  /system/diagnostics:
+    get:
+      summary: Get system diagnostics
+      tags:
+        - System
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Diagnostics data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  health:
+                    type: string
+                  metrics:
+                    type: object
+                  memory:
+                    type: object
+                  performance:
+                    type: object
+
+  /memory/get:
+    get:
+      summary: Get user memory
+      tags:
+        - Memory
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [short-term, long-term, relationship]
+            default: short-term
+      responses:
+        '200':
+          description: Memory data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  memories:
+                    type: array
+                    items:
+                      type: object
+                  type:
+                    type: string
+
+  /conversation/history:
+    get:
+      summary: Get conversation history
+      tags:
+        - Conversation
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: conversationId
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+      responses:
+        '200':
+          description: Conversation history
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  messages:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Message'
+                  total:
+                    type: integer
+
+  /analytics/usage:
+    get:
+      summary: Get API usage statistics
+      tags:
+        - Analytics
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+            default: current-month
+      responses:
+        '200':
+          description: Usage statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  calls:
+                    type: integer
+                  tokens:
+                    type: object
+                  cost:
+                    type: number
+                  period:
+                    type: string
+
+  /backup/create:
+    post:
+      summary: Create database backup
+      tags:
+        - Backup
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: tag
+          in: query
+          schema:
+            type: string
+            description: Optional backup tag
+      responses:
+        '200':
+          description: Backup created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  backupName:
+                    type: string
+                  size:
+                    type: integer
+                  timestamp:
+                    type: string
+
+  /backup/list:
+    get:
+      summary: List all backups
+      tags:
+        - Backup
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: List of backups
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    size:
+                      type: integer
+                    created:
+                      type: string
+                    age:
+                      type: number
+
+  /backup/restore:
+    post:
+      summary: Restore from backup
+      tags:
+        - Backup
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - backupName
+              properties:
+                backupName:
+                  type: string
+      responses:
+        '200':
+          description: Backup restored
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  restoredFrom:
+                    type: string
+
+  /health:
+    get:
+      summary: Health check
+      tags:
+        - System
+      responses:
+        '200':
+          description: Service is healthy
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        name:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    Message:
+      type: object
+      properties:
+        id:
+          type: string
+        content:
+          type: string
+        role:
+          type: string
+          enum: [user, assistant, system]
+        timestamp:
+          type: string
+          format: date-time
+        metadata:
+          type: object
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  responses:
+    UnauthorizedError:
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              code:
+                type: string
+
+    RateLimitError:
+      description: Too many requests
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              retryAfter:
+                type: integer
+
+    InternalServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              code:
+                type: string
