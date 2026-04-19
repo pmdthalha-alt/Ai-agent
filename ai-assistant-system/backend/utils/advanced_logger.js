@@ -70,9 +70,6 @@ class AdvancedLogger {
     // Console output
     console.log(this.formatConsoleOutput(logEntry));
 
-    // Store in database
-    await this.storeInDatabase(logEntry);
-
     // Store in file (for persistent logging)
     await this.storeInFile(logEntry);
   }

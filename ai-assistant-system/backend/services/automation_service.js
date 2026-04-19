@@ -131,15 +131,15 @@ class AutomationService {
     const { userId, conversationId, text, source, metadata } = message;
 
     // Build context and get AI response
-    const response = await aiEngine.respond(
+    const response = await aiEngine.respond({
       userId,
       conversationId,
-      text,
-      {
+      input: text,
+      metadata: {
         source,
         ...metadata
       }
-    );
+    });
 
     // Mark as processed
     const system = await readCollection("system");

@@ -41,15 +41,29 @@ class MessagingManager {
    * Setup event listeners
    */
   setupEventListeners() {
-    // Tab navigation
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => this.switchTab(e.target.dataset.tab));
-    });
+    // Tab navigation - using event delegation for better reliability
+    const tabsNav = document.querySelector('.tabs-nav');
+    if (tabsNav) {
+      tabsNav.addEventListener('click', (e) => {
+        if (e.target.classList.contains('tab-btn')) {
+          const tabName = e.target.getAttribute('data-tab');
+          if (tabName) {
+            this.switchTab(tabName);
+          }
+        }
+      });
+    }
 
     // Status input preview
     const statusInput = document.getElementById('statusInput');
     if (statusInput) {
       statusInput.addEventListener('input', (e) => this.updatePreview(e.target.value));
+    }
+
+    // Contact selector change event
+    const contactSelect = document.getElementById('contactSelect');
+    if (contactSelect) {
+      contactSelect.addEventListener('change', () => this.loadConversation());
     }
   }
 
@@ -238,9 +252,10 @@ class MessagingManager {
       return;
     }
     
-    // Validate phone format (basic check for digits)
-    if (!/^[0-9\s\-\+\(\)]+$/.test(senderPhone) || senderPhone.replace(/\D/g, '').length < 7) {
-      this.showNotification('❌ Please enter a valid phone number', 'error');
+    // Validate phone format (at least 7 digits)
+    const phoneDigits = senderPhone.replace(/\D/g, '');
+    if (phoneDigits.length < 7) {
+      this.showNotification('❌ Please enter a valid phone number (at least 7 digits)', 'error');
       return;
     }
 
@@ -438,15 +453,31 @@ class MessagingManager {
    * Switch tab
    */
   switchTab(tabName) {
+    // Hide all tabs
     document.querySelectorAll('.tab-content').forEach(tab => {
       tab.classList.remove('active');
     });
+
+    // Remove active class from buttons
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.classList.remove('active');
     });
 
-    document.getElementById(tabName).classList.add('active');
-    document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+    // Show selected tab
+    const targetTab = document.getElementById(tabName);
+    const targetBtn = document.querySelector(`[data-tab="${tabName}"]`);
+    
+    if (targetTab) {
+      targetTab.classList.add('active');
+    } else {
+      console.warn(`Tab with id "${tabName}" not found`);
+    }
+    
+    if (targetBtn) {
+      targetBtn.classList.add('active');
+    } else {
+      console.warn(`Tab button with data-tab="${tabName}" not found`);
+    }
   }
 
   /**

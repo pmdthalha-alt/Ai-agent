@@ -75,16 +75,8 @@ async function bootstrap() {
   await initializeStore();
 
   // Initialize system state
-  const systemState = await systemStateService.initialize();
+  await systemStateService.initialize();
   await logger.info("System state initialized");
-
-  // Start system
-  await systemStateService.start();
-  await logger.info("System started");
-
-  // Start automation loop
-  await automationService.start();
-  await logger.info("Automation service started");
 
   // Clean up expired tokens periodically
   setInterval(async () => {

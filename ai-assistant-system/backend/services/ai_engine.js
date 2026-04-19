@@ -135,6 +135,7 @@ class AIEngine {
 
         // Apply personality styling
         responseText = personalityService.generateResponseStyle(personality, baseResponse);
+        responseText = agentEngine.shapeResponseWithBrain(responseText, decision, agentState.agent);
 
         responseMetadata = {
           tone: decision.suggestedTone,

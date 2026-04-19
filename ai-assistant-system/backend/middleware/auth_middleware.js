@@ -147,16 +147,24 @@ class AuthMiddleware {
     const authCodes = await readCollection("authCodes");
     const now = new Date();
 
-    const filtered = authCodes.filter((session) => {
-      if (session.expired) return false;
-      if (new Date(session.expiresAt) < now) {
-        session.expired = true;
+    const filtered = authCodes.filter((entry) => {
+      // Keep OTP verification records separate from token cleanup.
+      if (!entry.token) {
         return true;
       }
+
+      if (entry.expired) {
+        return false;
+      }
+
+      if (entry.expiresAt && new Date(entry.expiresAt) < now) {
+        return false;
+      }
+
       return true;
     });
 
-    await require("../database/jsonStore").writeCollection("authCodes", authCodes);
+    await require("../database/jsonStore").writeCollection("authCodes", filtered);
     await logger.info("Expired tokens cleaned up", {
       removed: authCodes.length - filtered.length
     });

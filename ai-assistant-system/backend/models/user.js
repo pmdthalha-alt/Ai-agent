@@ -11,11 +11,65 @@ function defaultCommunicationProfile() {
   };
 }
 
-function createUser({ identifier, displayName }) {
+function buildFullName(firstName, lastName, fallback = "User") {
+  const fullName = [firstName, lastName].filter(Boolean).join(" ").trim();
+  return fullName || fallback;
+}
+
+function createUser({
+  identifier,
+  displayName,
+  firstName = "",
+  lastName = "",
+  emailAddress = "",
+  phoneNumber = "",
+  username = "",
+  companyName = "",
+  jobTitle = "",
+  workspaceName = "",
+  addressLine1 = "",
+  addressLine2 = "",
+  city = "",
+  stateRegion = "",
+  postalCode = "",
+  country = "",
+  authProvider = "passwordless",
+  monitoringPreferences = {}
+}) {
+  const resolvedDisplayName = displayName || buildFullName(firstName, lastName, username || "User");
+
   return {
     id: crypto.randomUUID(),
     identifier,
-    displayName: displayName || "User",
+    displayName: resolvedDisplayName,
+    firstName,
+    lastName,
+    fullName: buildFullName(firstName, lastName, resolvedDisplayName),
+    emailAddress,
+    phoneNumber,
+    username,
+    companyName,
+    jobTitle,
+    workspaceName,
+    addressLine1,
+    addressLine2,
+    city,
+    stateRegion,
+    postalCode,
+    country,
+    authProvider,
+    isPhoneVerified: false,
+    accountStatus: "pending_verification",
+    activatedAt: null,
+    onboardingCompletedAt: null,
+    monitoringPreferences: {
+      emailMonitoring: false,
+      callHandling: true,
+      smsHandling: true,
+      voicemailMonitoring: true,
+      autoReply: true,
+      ...monitoringPreferences
+    },
     authToken: null,
     communicationProfile: defaultCommunicationProfile(),
     styleSummary: "Balanced and clear communicator.",
@@ -70,6 +124,7 @@ function summarizeProfileSignal(profile = defaultCommunicationProfile()) {
 }
 
 module.exports = {
+  buildFullName,
   createUser,
   defaultCommunicationProfile,
   mergeCommunicationProfile,

@@ -1,225 +1,392 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Communication Agent - Control Center</title>
+    <title>Auralis AI Operations Console</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <div class="shell-backdrop"></div>
     <div class="page-shell">
-      <!-- Navigation Menu -->
       <nav class="main-nav">
         <div class="nav-container">
-          <h2 class="nav-brand">🤖 AI Assistant Control Center</h2>
+          <div class="brand-lockup">
+            <p class="brand-overline">Auralis Systems</p>
+            <h2 class="nav-brand">AI Communication Operations Console</h2>
+          </div>
           <ul class="nav-links">
-            <li><a href="/index.html" class="nav-link active">Dashboard</a></li>
-            <li><a href="/voice.html" class="nav-link">🎙️ Voice Agent</a></li>
-            <li><a href="/messaging.html" class="nav-link">💬 Messaging Assistant</a></li>
-            <li><a href="/features.html" class="nav-link">⚙️ Features</a></li>
-            <li><a href="/chat.html" class="nav-link">💭 Chat</a></li>
+            <li><a href="/index.html" class="nav-link active">Operations</a></li>
+            <li><a href="/voice.html" class="nav-link">Voice</a></li>
+            <li><a href="/messaging.html" class="nav-link">Messaging</a></li>
+            <li><a href="/features.html" class="nav-link">Capabilities</a></li>
+            <li><a href="/chat.html" class="nav-link">Chat Lab</a></li>
           </ul>
         </div>
       </nav>
 
       <header class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">Autonomous Personal AI Communication Assistant</p>
-          <h1>Your communication layer, agent brain, memory, and voice in one web app.</h1>
+          <p class="eyebrow">Enterprise Communication AI</p>
+          <h1>Run your personal AI communication layer like a serious product.</h1>
           <p class="hero-text">
-            This app now includes a built-in API, a configurable AI agent brain, long-term memory notes,
-            and browser voice controls for speaking and listening.
+            Set up user identity, connect sign-in methods, tune the assistant brain, manage
+            long-term memory, and monitor live operations from one professional control surface.
           </p>
+          <div class="hero-badges">
+            <span>Identity and access</span>
+            <span>Voice and messaging</span>
+            <span>Memory and automation</span>
+          </div>
         </div>
+
         <div class="hero-card">
-          <div class="pulse-dot"></div>
-          <p class="hero-card-label">Live backend</p>
-          <p class="hero-card-value" id="hero-status">Checking server...</p>
+          <div class="hero-card-top">
+            <div class="pulse-dot"></div>
+            <p class="hero-card-label">Platform health</p>
+          </div>
+          <p class="hero-card-value" id="hero-status">Checking platform</p>
           <p class="hero-card-meta" id="hero-meta">Waiting for initial health check.</p>
+          <div class="hero-card-grid">
+            <article>
+              <span>Identity</span>
+              <strong id="session-auth-method">No provider</strong>
+            </article>
+            <article>
+              <span>User</span>
+              <strong id="session-identity">No active session</strong>
+            </article>
+            <article>
+              <span>Workspace</span>
+              <strong id="session-org">Not configured</strong>
+            </article>
+          </div>
         </div>
       </header>
 
       <main class="dashboard">
         <section class="panel panel-auth">
           <div class="panel-heading">
-            <p class="panel-kicker">1. Identity</p>
-            <h2>Authenticate user</h2>
+            <p class="panel-kicker">1. Identity and Access</p>
+            <h2>Professional onboarding and sign-in</h2>
+            <p class="panel-copy">
+              Capture a complete operator profile, send a real SMS verification code to the user phone,
+              and activate the communication workspace after the code is confirmed.
+            </p>
           </div>
-          <form id="send-code-form" class="stack">
-            <p class="form-requirement">All fields below are required</p>
-            
-            <label>
-              📱 Phone Number <span class="required-mark">*</span>
-              <input id="phoneNumber" name="phoneNumber" type="tel" placeholder="Enter your phone number" required />
-              <small class="form-hint">Your phone number (required)</small>
-            </label>
-            
-            <label>
-              📧 Email Address <span class="required-mark">*</span>
-              <input id="emailAddress" name="emailAddress" type="email" placeholder="Enter your email address" required />
-              <small class="form-hint">Your email address (required)</small>
-            </label>
-            
-            <label>
-              👤 Username <span class="required-mark">*</span>
-              <input id="username" name="username" type="text" placeholder="Enter your username" required />
-              <small class="form-hint">Your username (required)</small>
-            </label>
-            
-            <label>
-              Display name
-              <input id="displayName" name="displayName" type="text" placeholder="How the assistant should know you" />
-              <small class="form-hint">Optional - how you want to be addressed</small>
-            </label>
-            
-            <button type="submit">Send code</button>
-          </form>
-          <form id="verify-code-form" class="stack">
-            <label>
-              Verification code
-              <input id="verificationCode" name="code" type="text" placeholder="Preview code" required />
-            </label>
-            <button type="submit" class="secondary">Verify and create session</button>
-          </form>
-          <div class="info-strip">
-            <span>Preview code</span>
-            <strong id="preview-code">Not requested yet</strong>
+
+          <div class="auth-layout">
+            <div class="auth-form-column">
+              <form id="send-code-form" class="stack">
+                <div class="split-grid three-up">
+                  <label>
+                    First name
+                    <input id="firstName" name="firstName" type="text" placeholder="Alex" required />
+                  </label>
+                  <label>
+                    Last name
+                    <input id="lastName" name="lastName" type="text" placeholder="Morgan" required />
+                  </label>
+                  <label>
+                    Preferred display name
+                    <input id="displayName" name="displayName" type="text" placeholder="Alex" />
+                  </label>
+                </div>
+
+                <div class="split-grid">
+                  <label>
+                    Email address
+                    <input id="emailAddress" name="emailAddress" type="email" placeholder="alex@company.com" required />
+                  </label>
+                  <label>
+                    Phone number
+                    <input id="phoneNumber" name="phoneNumber" type="tel" placeholder="+1 555 123 4567" required />
+                  </label>
+                </div>
+
+                <div class="split-grid three-up">
+                  <label>
+                    Username
+                    <input id="username" name="username" type="text" placeholder="alex.morgan" required />
+                  </label>
+                  <label>
+                    Job title
+                    <input id="jobTitle" name="jobTitle" type="text" placeholder="Chief of Staff" />
+                  </label>
+                  <label>
+                    Company
+                    <input id="companyName" name="companyName" type="text" placeholder="Northstar Labs" />
+                  </label>
+                </div>
+
+                <div class="split-grid">
+                  <label>
+                    Workspace name
+                    <input id="workspaceName" name="workspaceName" type="text" placeholder="Executive Ops Workspace" />
+                  </label>
+                  <label>
+                    Full legal name
+                    <input id="fullName" name="fullName" type="text" placeholder="Alex Morgan" />
+                  </label>
+                </div>
+
+                <div class="split-grid">
+                  <label>
+                    Address line 1
+                    <input id="addressLine1" name="addressLine1" type="text" placeholder="123 Market Street" />
+                  </label>
+                  <label>
+                    Address line 2
+                    <input id="addressLine2" name="addressLine2" type="text" placeholder="Suite 500" />
+                  </label>
+                </div>
+
+                <div class="split-grid three-up">
+                  <label>
+                    City
+                    <input id="city" name="city" type="text" placeholder="Toronto" />
+                  </label>
+                  <label>
+                    State / Region
+                    <input id="stateRegion" name="stateRegion" type="text" placeholder="Ontario" />
+                  </label>
+                  <label>
+                    Postal / ZIP code
+                    <input id="postalCode" name="postalCode" type="text" placeholder="M5V 2T6" />
+                  </label>
+                </div>
+
+                <div class="split-grid">
+                  <label>
+                    Country
+                    <input id="country" name="country" type="text" placeholder="Canada" />
+                  </label>
+                  <div class="preference-group">
+                    <span class="preference-title">Monitoring preferences</span>
+                    <label class="checkbox-row">
+                      <input id="emailMonitoring" type="checkbox" checked />
+                      <span>Analyze email activity</span>
+                    </label>
+                    <label class="checkbox-row">
+                      <input id="callHandling" type="checkbox" checked />
+                      <span>Handle phone calls</span>
+                    </label>
+                    <label class="checkbox-row">
+                      <input id="smsHandling" type="checkbox" checked />
+                      <span>Handle SMS and text</span>
+                    </label>
+                    <label class="checkbox-row">
+                      <input id="voicemailMonitoring" type="checkbox" checked />
+                      <span>Track voicemail and transcripts</span>
+                    </label>
+                    <label class="checkbox-row">
+                      <input id="autoReply" type="checkbox" checked />
+                      <span>Allow auto-reply behavior</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="auth-actions">
+                  <button type="submit">Send SMS verification code</button>
+                  <p class="auth-note" id="auth-mode-note">
+                    The code will be sent to the phone number entered above through the SMS provider.
+                  </p>
+                </div>
+              </form>
+
+              <form id="verify-code-form" class="stack verification-form">
+                <label>
+                  Verification code
+                  <input id="verificationCode" name="code" type="text" placeholder="Enter the code from the phone" required />
+                </label>
+                <div class="actions-row compact-actions">
+                  <button type="submit" class="secondary">Verify and activate system</button>
+                  <button id="resend-code" type="button" class="ghost">Resend code</button>
+                  <button id="check-verification-status" type="button" class="ghost">Check status</button>
+                </div>
+              </form>
+
+              <div class="info-strip">
+                <span>SMS verification</span>
+                <strong id="preview-code">No code has been sent yet</strong>
+              </div>
+            </div>
+
+            <aside class="auth-side-column">
+              <div class="provider-panel">
+                <div class="provider-panel-header">
+                  <p class="panel-kicker">Federated Sign-In</p>
+                  <h3>Trusted provider access</h3>
+                </div>
+                <p class="provider-copy">
+                  Federated sign-in is still available, but phone verification is the primary activation
+                  path for the live assistant workspace.
+                </p>
+                <div class="provider-stack">
+                  <button class="provider-button" type="button" data-provider="google">Continue with Google</button>
+                  <button class="provider-button" type="button" data-provider="microsoft">Continue with Microsoft</button>
+                  <button class="provider-button" type="button" data-provider="apple">Continue with Apple</button>
+                </div>
+                <p class="provider-status" id="provider-status">
+                  SMS activation is now the primary sign-in method.
+                </p>
+              </div>
+
+              <div class="session-panel">
+                <p class="panel-kicker">Current Session</p>
+                <h3 id="session-user">No session</h3>
+                <p class="session-subtitle" id="session-token">Token unavailable</p>
+                <dl class="identity-list">
+                  <div>
+                    <dt>Full name</dt>
+                    <dd id="fullNameDisplay">Not captured</dd>
+                  </div>
+                  <div>
+                    <dt>Account status</dt>
+                    <dd id="accountStatusDisplay">Pending setup</dd>
+                  </div>
+                  <div>
+                    <dt>Workspace</dt>
+                    <dd id="workspaceDisplay">Not configured</dd>
+                  </div>
+                  <div>
+                    <dt>Role</dt>
+                    <dd id="jobTitleDisplay">Not configured</dd>
+                  </div>
+                </dl>
+              </div>
+            </aside>
           </div>
         </section>
 
         <section class="panel panel-state">
           <div class="panel-heading">
             <p class="panel-kicker">2. Runtime</p>
-            <h2>System controls</h2>
+            <h2>Live platform controls</h2>
           </div>
           <div class="actions-row">
             <button id="start-system">Start system</button>
             <button id="stop-system" class="danger">Stop system</button>
-            <button id="refresh-status" class="ghost">Refresh</button>
+            <button id="refresh-status" class="ghost">Refresh status</button>
             <button id="refresh-agent" class="ghost">Refresh agent</button>
           </div>
           <div class="status-grid">
             <article class="status-card">
-              <span>System</span>
+              <span>System status</span>
               <strong id="system-status">Unknown</strong>
               <small id="system-updated">No status yet</small>
             </article>
             <article class="status-card">
-              <span>User</span>
-              <strong id="session-user">No session</strong>
-              <small id="session-token">Token unavailable</small>
-            </article>
-            <article class="status-card">
-              <span>Style profile</span>
+              <span>Identity</span>
               <strong id="style-summary">Not trained yet</strong>
               <small id="style-metrics">Warmth -, Directness -, Average words -</small>
+            </article>
+            <article class="status-card">
+              <span>Response access</span>
+              <strong id="agent-status-badge">No agent yet</strong>
+              <small id="agent-instructions">Brain instructions will appear here.</small>
             </article>
           </div>
         </section>
 
         <section class="panel panel-brain">
           <div class="panel-heading">
-            <p class="panel-kicker">3. Agent</p>
-            <h2>Brain controls</h2>
+            <p class="panel-kicker">3. Agent Design</p>
+            <h2>Configure the assistant brain</h2>
           </div>
-          <form id="brain-form" class="stack">
-            <label>
-              Agent name
-              <input id="agentName" name="name" type="text" placeholder="Morgan Agent" />
-            </label>
-            <label>
-              Mission
-              <input id="brainMission" name="mission" type="text" placeholder="Represent me with natural replies." />
-            </label>
-            <label>
-              Personality
-              <input id="brainPersonality" name="personality" type="text" placeholder="Warm, calm, and helpful" />
-            </label>
-            <div class="split-grid">
+          <div class="panel-two-column">
+            <form id="brain-form" class="stack">
               <label>
-                Default tone
-                <select id="brainTone" name="defaultTone">
-                  <option value="warm">Warm</option>
-                  <option value="friendly">Friendly</option>
-                  <option value="professional">Professional</option>
-                </select>
+                Agent name
+                <input id="agentName" name="name" type="text" placeholder="Executive Communications Agent" />
               </label>
               <label>
-                Response style
-                <select id="brainStyle" name="responseStyle">
-                  <option value="concise">Concise</option>
-                  <option value="detailed">Detailed</option>
-                  <option value="brief">Very brief</option>
-                </select>
+                Mission
+                <input id="brainMission" name="mission" type="text" placeholder="Represent me with clear, trusted, business-ready replies." />
               </label>
+              <label>
+                Personality
+                <input id="brainPersonality" name="personality" type="text" placeholder="Calm, strategic, respectful, accountable" />
+              </label>
+              <div class="split-grid">
+                <label>
+                  Default tone
+                  <select id="brainTone" name="defaultTone">
+                    <option value="warm">Warm</option>
+                    <option value="friendly">Friendly</option>
+                    <option value="professional">Professional</option>
+                  </select>
+                </label>
+                <label>
+                  Response style
+                  <select id="brainStyle" name="responseStyle">
+                    <option value="concise">Concise</option>
+                    <option value="detailed">Detailed</option>
+                    <option value="brief">Very brief</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Custom prompt
+                <textarea id="brainPrompt" name="customPrompt" rows="5" placeholder="Add guardrails, escalation rules, or voice standards."></textarea>
+              </label>
+              <button type="submit">Save agent brain</button>
+            </form>
+
+            <div class="response-box compact-box">
+              <div class="response-header">
+                <span>Active brain summary</span>
+                <span class="decision-chip" id="decision-badge">No decision yet</span>
+              </div>
+              <p id="agent-summary">Authenticate to create the built-in agent.</p>
+              <small id="context-summary">Memory context will appear here after a response.</small>
             </div>
-            <label>
-              Custom prompt
-              <textarea
-                id="brainPrompt"
-                name="customPrompt"
-                rows="4"
-                placeholder="Extra instructions for how the agent should think and reply."
-              ></textarea>
-            </label>
-            <button type="submit">Save agent brain</button>
-          </form>
-          <div class="response-box compact-box">
-            <div class="response-header">
-              <span>Active brain summary</span>
-              <span id="agent-status-badge">No agent yet</span>
-            </div>
-            <p id="agent-summary">Authenticate to create the built-in agent.</p>
-            <small id="agent-instructions">Brain instructions will appear here.</small>
           </div>
         </section>
 
         <section class="panel panel-chat">
           <div class="panel-heading">
-            <p class="panel-kicker">4. Message flow</p>
-            <h2>Simulate incoming messages</h2>
+            <p class="panel-kicker">4. Response Operations</p>
+            <h2>Simulate live inbound messages</h2>
           </div>
-          <form id="respond-form" class="stack">
-            <label>
-              Conversation ID
-              <input id="conversationId" name="conversationId" type="text" value="chat-main" required />
-            </label>
-            <label>
-              Sender name
-              <input id="senderName" name="senderName" type="text" placeholder="Who sent the message?" />
-            </label>
-            <label>
-              Incoming message
-              <textarea
-                id="incomingMessage"
-                name="input"
-                rows="5"
-                placeholder="Paste the message the assistant should process..."
-                required
-              ></textarea>
-            </label>
-            <button type="submit">Generate AI reply</button>
-          </form>
-          <div class="response-box">
-            <div class="response-header">
-              <span>Generated reply</span>
-              <span id="decision-badge">No decision yet</span>
+          <div class="panel-two-column">
+            <form id="respond-form" class="stack">
+              <div class="split-grid">
+                <label>
+                  Conversation ID
+                  <input id="conversationId" name="conversationId" type="text" value="chat-main" required />
+                </label>
+                <label>
+                  Sender name
+                  <input id="senderName" name="senderName" type="text" placeholder="Jordan Lee" />
+                </label>
+              </div>
+              <label>
+                Incoming message
+                <textarea id="incomingMessage" name="input" rows="6" placeholder="Paste a real inbound message to test the assistant." required></textarea>
+              </label>
+              <button type="submit">Generate AI reply</button>
+            </form>
+            <div class="response-box">
+              <div class="response-header">
+                <span>Generated reply</span>
+                <span id="decision-badge-secondary" class="status-pill">Live</span>
+              </div>
+              <p id="generated-response">Your assistant response will appear here.</p>
             </div>
-            <p id="generated-response">Your assistant response will appear here.</p>
-            <small id="context-summary">Memory context will appear here after a response.</small>
           </div>
         </section>
 
         <section class="panel panel-voice">
           <div class="panel-heading">
             <p class="panel-kicker">5. Voice</p>
-            <h2>Built-in speaking and listening</h2>
+            <h2>Speech input and playback controls</h2>
           </div>
           <div class="actions-row">
             <button id="start-listening" type="button">Start listening</button>
@@ -255,7 +422,7 @@
         <section class="panel panel-train">
           <div class="panel-heading">
             <p class="panel-kicker">6. Learning</p>
-            <h2>Train the assistant on your style</h2>
+            <h2>Train the assistant on your communication style</h2>
           </div>
           <form id="train-form" class="stack">
             <label>
@@ -263,14 +430,8 @@
               <input id="trainingConversationId" name="conversationId" type="text" value="style-lab" required />
             </label>
             <label>
-              Your sample message
-              <textarea
-                id="trainingText"
-                name="text"
-                rows="5"
-                placeholder="Write an example message in your normal tone so the assistant can learn."
-                required
-              ></textarea>
+              Style sample
+              <textarea id="trainingText" name="text" rows="5" placeholder="Write a realistic message so the assistant can learn your tone, pacing, and directness." required></textarea>
             </label>
             <button type="submit" class="secondary">Store training memory</button>
           </form>
@@ -278,29 +439,23 @@
 
         <section class="panel panel-agent-memory">
           <div class="panel-heading">
-            <p class="panel-kicker">7. Long-term</p>
-            <h2>Agent memory</h2>
+            <p class="panel-kicker">7. Long-Term Knowledge</p>
+            <h2>Store durable memory for the agent</h2>
           </div>
           <form id="agent-memory-form" class="stack">
             <div class="split-grid">
               <label>
                 Category
-                <input id="agentMemoryCategory" name="category" type="text" placeholder="style, people, rules" />
+                <input id="agentMemoryCategory" name="category" type="text" placeholder="people, preferences, rules" />
               </label>
               <label>
                 Title
-                <input id="agentMemoryTitle" name="title" type="text" placeholder="Key reminder" />
+                <input id="agentMemoryTitle" name="title" type="text" placeholder="Executive preference" />
               </label>
             </div>
             <label>
               Memory content
-              <textarea
-                id="agentMemoryContent"
-                name="content"
-                rows="4"
-                placeholder="Store long-term facts the agent should keep in mind."
-                required
-              ></textarea>
+              <textarea id="agentMemoryContent" name="content" rows="4" placeholder="Store facts and instructions the assistant should continue to remember." required></textarea>
             </label>
             <label>
               Importance
@@ -316,7 +471,7 @@
         <section class="panel panel-memory">
           <div class="panel-heading">
             <p class="panel-kicker">8. Recall</p>
-            <h2>Conversation memory</h2>
+            <h2>Conversation memory explorer</h2>
           </div>
           <form id="memory-form" class="stack inline-form">
             <label>
@@ -332,8 +487,8 @@
 
         <section class="panel panel-api">
           <div class="panel-heading">
-            <p class="panel-kicker">9. API</p>
-            <h2>Built-in API reference</h2>
+            <p class="panel-kicker">9. API Surface</p>
+            <h2>Built-in platform endpoints</h2>
           </div>
           <div class="actions-row">
             <button id="load-api-docs" type="button" class="ghost">Refresh API docs</button>
@@ -345,8 +500,8 @@
 
         <section class="panel panel-activity">
           <div class="panel-heading">
-            <p class="panel-kicker">10. Activity</p>
-            <h2>App event stream</h2>
+            <p class="panel-kicker">10. Activity Stream</p>
+            <h2>Operational events</h2>
           </div>
           <div id="activity-log" class="activity-log"></div>
         </section>

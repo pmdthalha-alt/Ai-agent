@@ -23,10 +23,18 @@ class VoiceManager {
    * Setup event listeners
    */
   setupEventListeners() {
-    // Tab navigation
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => this.switchTab(e.target.dataset.tab));
-    });
+    // Tab navigation using event delegation
+    const tabsNav = document.querySelector('.tabs-nav');
+    if (tabsNav) {
+      tabsNav.addEventListener('click', (e) => {
+        if (e.target.classList.contains('tab-btn')) {
+          const tabName = e.target.getAttribute('data-tab');
+          if (tabName) {
+            this.switchTab(tabName);
+          }
+        }
+      });
+    }
 
     // Toggle agent
     const toggleBtn = document.getElementById('toggleAgentBtn');
@@ -229,8 +237,20 @@ class VoiceManager {
     });
 
     // Show selected tab
-    document.getElementById(tabName).classList.add('active');
-    document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+    const targetTab = document.getElementById(tabName);
+    const targetBtn = document.querySelector(`[data-tab="${tabName}"]`);
+    
+    if (targetTab) {
+      targetTab.classList.add('active');
+    } else {
+      console.warn(`Tab with id "${tabName}" not found`);
+    }
+    
+    if (targetBtn) {
+      targetBtn.classList.add('active');
+    } else {
+      console.warn(`Tab button with data-tab="${tabName}" not found`);
+    }
   }
 
   /**
