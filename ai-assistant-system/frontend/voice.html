@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice AI Agent - Dashboard</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./voice-styles.css">
+</head>
+<body>
+    <!-- Navigation Menu -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <h2 class="nav-brand">🤖 AI Assistant Control Center</h2>
+            <ul class="nav-links">
+                <li><a href="/index.html" class="nav-link">Dashboard</a></li>
+                <li><a href="/voice.html" class="nav-link active">🎙️ Voice Agent</a></li>
+                <li><a href="/messaging.html" class="nav-link">💬 Messaging Assistant</a></li>
+                <li><a href="/features.html" class="nav-link">⚙️ Features</a></li>
+                <li><a href="/chat.html" class="nav-link">💭 Chat</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="voice-container">
+        <!-- Header -->
+        <header class="voice-header">
+            <div class="header-content">
+                <h1>🎙️ Voice AI Agent</h1>
+                <p>Intelligent voice call automation powered by AI</p>
+            </div>
+            <div class="header-status">
+                <span id="agentStatus" class="status-badge status-active">Active</span>
+                <button id="toggleAgentBtn" class="toggle-btn">Disable Agent</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="voice-main">
+            <!-- Tabs Navigation -->
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="overview">Overview</button>
+                <button class="tab-btn" data-tab="settings">Settings</button>
+                <button class="tab-btn" data-tab="history">Call History</button>
+                <button class="tab-btn" data-tab="analytics">Analytics</button>
+                <button class="tab-btn" data-tab="instructions">Agent Instructions</button>
+            </div>
+
+            <!-- Tab: Overview -->
+            <div id="overview" class="tab-content active">
+                <div class="overview-grid">
+                    <!-- Quick Stats -->
+                    <div class="stat-card">
+                        <div class="stat-icon">📞</div>
+                        <div class="stat-info">
+                            <h3 id="totalCalls">0</h3>
+                            <p>Total Calls Today</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-info">
+                            <h3 id="avgDuration">0:00</h3>
+                            <p>Avg Call Duration</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <h3 id="activeCalls">0</h3>
+                            <p>Active Calls</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <h3>Ready</h3>
+                            <p>Agent Status</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn primary" onclick="testCall()">
+                            📞 Test Call
+                        </button>
+                        <button class="action-btn secondary" onclick="downloadTranscripts()">
+                            📥 Download Transcripts
+                        </button>
+                        <button class="action-btn secondary" onclick="configureVoice()">
+                            ⚙️ Configure Voice
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Voice Agent Flow Diagram -->
+                <div class="flow-diagram">
+                    <h3>How Your Voice Agent Works</h3>
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Call Received</h4>
+                                <p>Incoming call detected from caller</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Auto Answer</h4>
+                                <p>Answers after 4 rings with greeting</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Listen & Transcribe</h4>
+                                <p>Converts speech to text instantly</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>AI Processing</h4>
+                                <p>Understands & generates response</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>Speak Response</h4>
+                                <p>Converts response to natural voice</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h4>Continue Conversation</h4>
+                                <p>Listens for next message from caller</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Settings -->
+            <div id="settings" class="tab-content">
+                <div class="settings-form">
+                    <h3>Voice Agent Settings</h3>
+
+                    <div class="form-group">
+                        <label for="autoAnswerRings">Auto-Answer After (rings):</label>
+                        <input type="number" id="autoAnswerRings" min="1" max="10" value="4">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="languageSelect">Language:</label>
+                        <select id="languageSelect">
+                            <option value="en-US">English (US)</option>
+                            <option value="en-GB">English (UK)</option>
+                            <option value="es-ES">Spanish</option>
+                            <option value="fr-FR">French</option>
+                            <option value="de-DE">German</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="voiceSelect">Voice:</label>
+                        <select id="voiceSelect">
+                            <option value="female">Female (Default)</option>
+                            <option value="male">Male</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recordingToggle">
+                            <input type="checkbox" id="recordingToggle" checked>
+                            Record All Calls
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="humanForward">
+                            <input type="checkbox" id="humanForward">
+                            Enable Forward to Human
+                        </label>
+                    </div>
+
+                    <div class="form-group hidden" id="humanPhoneGroup">
+                        <label for="humanPhone">Human Phone Number:</label>
+                        <input type="tel" id="humanPhone" placeholder="+1234567890">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="welcomeMessage">Welcome Message:</label>
+                        <textarea id="welcomeMessage" rows="3" placeholder="Hello, this is an AI agent. How can I help you?"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maxDuration">Max Call Duration (minutes):</label>
+                        <input type="number" id="maxDuration" min="1" value="60">
+                    </div>
+
+                    <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+                </div>
+            </div>
+
+            <!-- Tab: Call History -->
+            <div id="history" class="tab-content">
+                <div class="history-container">
+                    <h3>Recent Calls</h3>
+                    <div class="filter-controls">
+                        <input type="date" id="filterDate" placeholder="Filter by date">
+                        <select id="filterStatus">
+                            <option value="">All Status</option>
+                            <option value="completed">Completed</option>
+                            <option value="missed">Missed</option>
+                            <option value="forwarded">Forwarded</option>
+                        </select>
+                        <button onclick="loadCallHistory()">Filter</button>
+                    </div>
+
+                    <div id="callHistoryList" class="call-list">
+                        <p>Loading call history...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Analytics -->
+            <div id="analytics" class="tab-content">
+                <div class="analytics-container">
+                    <h3>Analytics & Insights</h3>
+
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h4>Call Distribution</h4>
+                            <canvas id="callChart"></canvas>
+                        </div>
+
+                        <div class="analytics-card">
+                            <h4>Duration Trends</h4>
+                            <canvas id="durationChart"></canvas>
+                        </div>
+
+                        <div class="analytics-card">
+                            <h4>Success Rate</h4>
+                            <div class="success-rate">
+                                <div class="rate-percentage" id="successPercentage">95%</div>
+                                <p>Calls Completed Successfully</p>
+                            </div>
+                        </div>
+
+                        <div class="analytics-card">
+                            <h4>Top Intents</h4>
+                            <div id="topIntents" class="intent-list">
+                                <div class="intent-item">
+                                    <span>Support Request</span>
+                                    <span class="count">32</span>
+                                </div>
+                                <div class="intent-item">
+                                    <span>Information Query</span>
+                                    <span class="count">28</span>
+                                </div>
+                                <div class="intent-item">
+                                    <span>Scheduling</span>
+                                    <span class="count">15</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Agent Instructions -->
+            <div id="instructions" class="tab-content">
+                <div class="instructions-form">
+                    <h3>Agent Instructions & Behavior</h3>
+
+                    <div class="form-group">
+                        <label for="systemPrompt">System Prompt / Instructions:</label>
+                        <textarea id="systemPrompt" rows="8" placeholder="Define how your AI agent should behave...">You are a helpful customer service AI assistant. Be professional, courteous, and efficient. If you cannot help, offer to transfer to a human representative.</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="toneSelect">Tone:</label>
+                        <select id="toneSelect">
+                            <option value="professional">Professional</option>
+                            <option value="casual">Casual</option>
+                            <option value="friendly">Friendly</option>
+                            <option value="formal">Formal</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="personalitySelect">Personality:</label>
+                        <select id="personalitySelect">
+                            <option value="neutral">Neutral</option>
+                            <option value="helpful">Helpful</option>
+                            <option value="enthusiastic">Enthusiastic</option>
+                            <option value="technical">Technical</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="responseStyle">Response Style:</label>
+                        <select id="responseStyle">
+                            <option value="conversational">Conversational</option>
+                            <option value="brief">Brief</option>
+                            <option value="detailed">Detailed</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-primary" onclick="saveInstructions()">Save Instructions</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal: Test Call -->
+    <div id="testCallModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Test Voice Call</h3>
+            <p>Enter your phone number to receive a test call from your AI agent:</p>
+            <input type="tel" id="testPhoneNumber" placeholder="+1 (555) 123-4567">
+            <div class="modal-buttons">
+                <button class="btn-primary" onclick="initiateTestCall()">Send Test Call</button>
+                <button class="btn-secondary" onclick="closeModal('testCallModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Call Details -->
+    <div id="callDetailsModal" class="modal hidden">
+        <div class="modal-content modal-large">
+            <h3>Call Details & Transcript</h3>
+            <div id="callDetails" class="call-details-content">
+                <!-- Populated by JavaScript -->
+            </div>
+            <button class="btn-secondary" onclick="closeModal('callDetailsModal')">Close</button>
+        </div>
+    </div>
+
+    <script src="voice-manager.js"></script>
+</body>
+</html>

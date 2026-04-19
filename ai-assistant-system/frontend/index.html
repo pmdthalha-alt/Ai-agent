@@ -10,10 +10,24 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <div class="page-shell">
+      <!-- Navigation Menu -->
+      <nav class="main-nav">
+        <div class="nav-container">
+          <h2 class="nav-brand">🤖 AI Assistant Control Center</h2>
+          <ul class="nav-links">
+            <li><a href="/index.html" class="nav-link active">Dashboard</a></li>
+            <li><a href="/voice.html" class="nav-link">🎙️ Voice Agent</a></li>
+            <li><a href="/messaging.html" class="nav-link">💬 Messaging Assistant</a></li>
+            <li><a href="/features.html" class="nav-link">⚙️ Features</a></li>
+            <li><a href="/chat.html" class="nav-link">💭 Chat</a></li>
+          </ul>
+        </div>
+      </nav>
+
       <header class="hero">
         <div class="hero-copy">
           <p class="eyebrow">Autonomous Personal AI Communication Assistant</p>
@@ -38,14 +52,32 @@
             <h2>Authenticate user</h2>
           </div>
           <form id="send-code-form" class="stack">
+            <p class="form-requirement">All fields below are required</p>
+            
             <label>
-              Identifier
-              <input id="identifier" name="identifier" type="text" placeholder="email, phone, or username" required />
+              📱 Phone Number <span class="required-mark">*</span>
+              <input id="phoneNumber" name="phoneNumber" type="tel" placeholder="Enter your phone number" required />
+              <small class="form-hint">Your phone number (required)</small>
             </label>
+            
+            <label>
+              📧 Email Address <span class="required-mark">*</span>
+              <input id="emailAddress" name="emailAddress" type="email" placeholder="Enter your email address" required />
+              <small class="form-hint">Your email address (required)</small>
+            </label>
+            
+            <label>
+              👤 Username <span class="required-mark">*</span>
+              <input id="username" name="username" type="text" placeholder="Enter your username" required />
+              <small class="form-hint">Your username (required)</small>
+            </label>
+            
             <label>
               Display name
               <input id="displayName" name="displayName" type="text" placeholder="How the assistant should know you" />
+              <small class="form-hint">Optional - how you want to be addressed</small>
             </label>
+            
             <button type="submit">Send code</button>
           </form>
           <form id="verify-code-form" class="stack">

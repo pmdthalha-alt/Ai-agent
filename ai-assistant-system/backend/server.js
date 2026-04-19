@@ -14,7 +14,13 @@ const memoryRoutes = require("./routes/memory");
 const systemRoutes = require("./routes/system");
 const systemAdvancedRoutes = require("./routes/system_advanced");
 const webhookRoutes = require("./routes/webhooks");
-const voiceRoutes = require("./routes/voice");
+let voiceRoutes = [];
+try {
+  voiceRoutes = require("./routes/voice_routes");
+} catch (err) {
+  logger.warn('Voice routes not available - twilio module not installed');
+}
+const messagingRoutes = require("./routes/messaging_routes");
 const mcpRoutes = require("./routes/mcp");
 const { initializeStore } = require("./database/jsonStore");
 
@@ -33,6 +39,7 @@ const routes = [
   ...systemAdvancedRoutes,
   ...webhookRoutes,
   ...voiceRoutes,
+  ...messagingRoutes,
   ...mcpRoutes
 ];
 const frontendDirectory = path.join(__dirname, "..", "frontend");

@@ -54,7 +54,9 @@ const ui = {
   startListeningButton: document.getElementById("start-listening"),
   stopListeningButton: document.getElementById("stop-listening"),
   speakResponseButton: document.getElementById("speak-response"),
-  identifierInput: document.getElementById("identifier"),
+  phoneNumberInput: document.getElementById("phoneNumber"),
+  emailAddressInput: document.getElementById("emailAddress"),
+  usernameInput: document.getElementById("username"),
   displayNameInput: document.getElementById("displayName"),
   codeInput: document.getElementById("verificationCode"),
   conversationIdInput: document.getElementById("conversationId"),
@@ -83,7 +85,9 @@ function saveSession() {
     JSON.stringify({
       token: state.token,
       userId: state.userId,
-      identifier: state.identifier,
+      phoneNumber: state.phoneNumber,
+      emailAddress: state.emailAddress,
+      username: state.username,
       displayName: state.displayName,
       profile: state.profile,
       agent: state.agent,
@@ -160,7 +164,9 @@ function updateProfile(profile) {
 function updateSessionUI() {
   ui.sessionUser.textContent = state.userId ? `${state.displayName || "User"} (${state.userId.slice(0, 8)})` : "No session";
   ui.sessionToken.textContent = truncateToken(state.token);
-  ui.identifierInput.value = state.identifier || ui.identifierInput.value;
+  ui.phoneNumberInput.value = state.phoneNumber || ui.phoneNumberInput.value;
+  ui.emailAddressInput.value = state.emailAddress || ui.emailAddressInput.value;
+  ui.usernameInput.value = state.username || ui.usernameInput.value;
   ui.displayNameInput.value = state.displayName || ui.displayNameInput.value;
   updateProfile(state.profile);
 }
@@ -378,21 +384,72 @@ async function refreshApiDocs() {
 async function sendCode(event) {
   event.preventDefault();
 
-  const identifier = ui.identifierInput.value.trim();
-  const displayName = ui.displayNameInput.value.trim();
+  const phoneNumber = ui.phoneNumberInput.value.trim();
+  const emailAddress = ui.emailAddressInput.value.trim();
+  const username = ui.usernameInput.value.trim();
+  const displayName = ui.displayNameInput.value.trim() || username;
+
+  // Validate phone number
+  if (!phoneNumber) {
+    showToast("Phone number is required", "error");
+    addActivity("Validation failed", "Phone number is required", "error");
+    return;
+  }
+  
+  // Validate phone format (at least 7 digits)
+  if (!/^[0-9\s\-\+\(\)]+$/.test(phoneNumber) || phoneNumber.replace(/\D/g, '').length < 7) {
+    showToast("Please enter a valid phone number", "error");
+    addActivity("Validation failed", "Invalid phone number format", "error");
+    return;
+  }
+
+  // Validate email
+  if (!emailAddress) {
+    showToast("Email address is required", "error");
+    addActivity("Validation failed", "Email address is required", "error");
+    return;
+  }
+  
+  // Validate email format
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(emailAddress)) {
+    showToast("Please enter a valid email address", "error");
+    addActivity("Validation failed", "Invalid email format", "error");
+    return;
+  }
+
+  // Validate username
+  if (!username) {
+    showToast("Username is required", "error");
+    addActivity("Validation failed", "Username is required", "error");
+    return;
+  }
+  
+  if (username.length < 3) {
+    showToast("Username must be at least 3 characters", "error");
+    addActivity("Validation failed", "Username too short", "error");
+    return;
+  }
 
   try {
     const response = await apiRequest("/auth/send-code", {
       method: "POST",
-      body: JSON.stringify({ identifier, displayName })
+      body: JSON.stringify({ 
+        phoneNumber,
+        emailAddress,
+        username,
+        displayName 
+      })
     });
 
-    state.identifier = identifier;
+    state.phoneNumber = phoneNumber;
+    state.emailAddress = emailAddress;
+    state.username = username;
     state.displayName = displayName;
     ui.previewCode.textContent = response.data.previewCode;
     ui.codeInput.value = response.data.previewCode;
     saveSession();
-    addActivity("Verification code generated", `Identifier ${identifier} received a preview code.`);
+    addActivity("Verification code generated", `User ${username} (${emailAddress}) received a preview code.`);
     showToast("Preview code generated.");
   } catch (error) {
     addActivity("Send code failed", error.message, "error");
@@ -407,15 +464,19 @@ async function verifyCode(event) {
     const response = await apiRequest("/auth/verify-code", {
       method: "POST",
       body: JSON.stringify({
-        identifier: ui.identifierInput.value.trim(),
-        displayName: ui.displayNameInput.value.trim(),
+        phoneNumber: ui.phoneNumberInput.value.trim(),
+        emailAddress: ui.emailAddressInput.value.trim(),
+        username: ui.usernameInput.value.trim(),
+        displayName: ui.displayNameInput.value.trim() || ui.usernameInput.value.trim(),
         code: ui.codeInput.value.trim()
       })
     });
 
     state.userId = response.data.userId;
     state.token = response.data.token;
-    state.identifier = response.data.user.identifier;
+    state.phoneNumber = response.data.user.phoneNumber;
+    state.emailAddress = response.data.user.emailAddress;
+    state.username = response.data.user.username;
     state.displayName = response.data.user.displayName;
     state.profile = response.data.user.communicationProfile;
     saveSession();

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messaging Assistant - Dashboard</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./messaging-styles.css">
+</head>
+<body>
+    <!-- Navigation Menu -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <h2 class="nav-brand">🤖 AI Assistant Control Center</h2>
+            <ul class="nav-links">
+                <li><a href="/index.html" class="nav-link">Dashboard</a></li>
+                <li><a href="/voice.html" class="nav-link">🎙️ Voice Agent</a></li>
+                <li><a href="/messaging.html" class="nav-link active">💬 Messaging Assistant</a></li>
+                <li><a href="/features.html" class="nav-link">⚙️ Features</a></li>
+                <li><a href="/chat.html" class="nav-link">💭 Chat</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="messaging-container">
+        <!-- Header -->
+        <header class="messaging-header">
+            <div class="header-content">
+                <h1>💬 Messaging Assistant</h1>
+                <p id="userName" class="user-info">Welcome, User</p>
+            </div>
+            <div class="header-status">
+                <div id="statusBadge" class="status-badge">
+                    <span class="status-dot"></span>
+                    <span id="statusText">No Status</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="messaging-main">
+            <!-- Tabs Navigation -->
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="status-setter">Status</button>
+                <button class="tab-btn" data-tab="messages">Messages</button>
+                <button class="tab-btn" data-tab="conversations">Conversations</button>
+                <button class="tab-btn" data-tab="analytics">Analytics</button>
+            </div>
+
+            <!-- Tab: Status Setter -->
+            <div id="status-setter" class="tab-content active">
+                <div class="status-section">
+                    <h3>📍 Set Your Status</h3>
+                    <p class="section-desc">Tell your assistant what you're doing. They'll respond to messages on your behalf.</p>
+
+                    <div class="status-input-group">
+                        <textarea 
+                            id="statusInput" 
+                            class="status-textarea" 
+                            placeholder="Example: I am in school attending my class...
+I am in a meeting...
+I am at the gym...
+I am working...
+I am available..."
+                            rows="4"></textarea>
+                        <small class="input-hint">Be specific about your location and activity</small>
+                    </div>
+
+                    <!-- Quick Status Buttons -->
+                    <div class="quick-status">
+                        <h4>Quick Status:</h4>
+                        <button class="quick-btn" onclick="quickStatus('I am in school attending my class')">🎓 In Class</button>
+                        <button class="quick-btn" onclick="quickStatus('I am in a meeting')">📞 In Meeting</button>
+                        <button class="quick-btn" onclick="quickStatus('I am working right now')">💼 Working</button>
+                        <button class="quick-btn" onclick="quickStatus('I am at the gym')">🏋️ At Gym</button>
+                        <button class="quick-btn" onclick="quickStatus('I am available')">✅ Available</button>
+                        <button class="quick-btn" onclick="quickStatus('I am sleeping')">😴 Sleeping</button>
+                    </div>
+
+                    <div class="status-buttons">
+                        <button class="btn-primary" onclick="setStatus()">✓ Set Status</button>
+                        <button class="btn-secondary" onclick="clearStatus()">✗ Clear Status</button>
+                    </div>
+
+                    <!-- Current Status Display -->
+                    <div id="currentStatus" class="current-status hidden">
+                        <h4>Current Status:</h4>
+                        <div class="status-display">
+                            <p id="statusDisplay"></p>
+                            <p id="statusTime" class="status-time"></p>
+                        </div>
+                    </div>
+
+                    <!-- Preview Assistant Response -->
+                    <div class="preview-section">
+                        <h4>💬 How Your Assistant Will Respond:</h4>
+                        <div id="previewBox" class="preview-box">
+                            <p class="preview-default">Hi, I'm your personal assistant. Tell me what you're doing to see how I'll respond to incoming messages!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Messages -->
+            <div id="messages" class="tab-content">
+                <div class="messages-section">
+                    <h3>📬 Incoming Messages</h3>
+                    <p class="section-desc">All fields below are required to send a message</p>
+                    
+                    <div class="messages-controls">
+                        <div class="form-group">
+                            <label for="testSender" class="form-label">👤 Username <span class="required-mark">*</span></label>
+                            <input type="text" id="testSender" placeholder="Enter your username" class="test-input" required>
+                            <small class="form-hint">Your name or username (required)</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="testEmail" class="form-label">📧 Email Address <span class="required-mark">*</span></label>
+                            <input type="email" id="testEmail" placeholder="Enter your email address" class="test-input" required>
+                            <small class="form-hint">Your email (required)</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="testPhone" class="form-label">📱 Phone Number <span class="required-mark">*</span></label>
+                            <input type="tel" id="testPhone" placeholder="Enter your phone number" class="test-input" required>
+                            <small class="form-hint">Your phone number (required)</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="testMessage" class="form-label">💬 Message <span class="required-mark">*</span></label>
+                            <textarea id="testMessage" placeholder="What message do they send?" class="test-textarea" required></textarea>
+                            <small class="form-hint">Your message (required)</small>
+                        </div>
+                        
+                        <button class="btn-primary" onclick="simulateIncomingMessage()">📨 Send Message</button>
+                    </div>
+
+                    <div id="messagesList" class="messages-list">
+                        <p class="empty-state">No messages yet. Simulate a message to test your assistant!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Conversations -->
+            <div id="conversations" class="tab-content">
+                <div class="conversations-section">
+                    <h3>💭 Conversations by Contact</h3>
+                    
+                    <div class="contact-selector">
+                        <select id="contactSelect" onchange="loadConversation()">
+                            <option value="">Select a contact to view conversation...</option>
+                        </select>
+                    </div>
+
+                    <div id="conversationView" class="conversation-view hidden">
+                        <h4 id="conversationTitle"></h4>
+                        <div id="conversationMessages" class="conversation-messages">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div id="noConversations" class="empty-state">
+                        No conversations yet. Send or receive messages to start!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Analytics -->
+            <div id="analytics" class="tab-content">
+                <div class="analytics-section">
+                    <h3>📊 Analytics & Insights</h3>
+
+                    <div class="analytics-grid">
+                        <!-- Stats Cards -->
+                        <div class="stat-card">
+                            <div class="stat-icon">📩</div>
+                            <div class="stat-info">
+                                <h4 id="incomingCount">0</h4>
+                                <p>Incoming Messages</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">📤</div>
+                            <div class="stat-info">
+                                <h4 id="repliesCount">0</h4>
+                                <p>Replies Sent</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h4 id="contactsCount">0</h4>
+                                <p>Unique Contacts</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-info">
+                                <h4 id="statusTime2">Not Set</h4>
+                                <p>Current Status</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Stats -->
+                    <div class="contact-stats">
+                        <h4>📋 Contact Breakdown</h4>
+                        <div id="contactStats" class="contact-stats-list">
+                            <p>No contact data yet</p>
+                        </div>
+                    </div>
+
+                    <!-- Activity Chart -->
+                    <div class="activity-chart">
+                        <h4>📈 Activity Summary</h4>
+                        <div class="chart-container">
+                            <canvas id="activityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="messaging-manager.js"></script>
+</body>
+</html>

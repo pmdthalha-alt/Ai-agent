@@ -1,1 +1,13 @@
-[{"isRunning":false,"startedAt":null,"stoppedAt":null,"updatedAt":"2026-04-18T17:30:00.000Z"}]
+[
+  {
+    "isRunning": true,
+    "startedAt": "2026-04-19T20:10:47.070Z",
+    "stoppedAt": null,
+    "updatedAt": "2026-04-19T20:10:47.070Z",
+    "aiStatus": "active",
+    "currentMode": "assistant",
+    "modeStartedAt": "2026-04-19T20:10:47.070Z",
+    "lastActivity": "2026-04-19T20:10:47.070Z",
+    "lastActivityType": "system_start"
+  }
+]
